@@ -41,6 +41,11 @@ STATS=''.join(f'<div class="cell"><div>{img(i,2)}<span><dt class="rs">{l}</dt><d
 INV=''.join(f'<li class="cell rs"><b class="rs">{v}</b><i>{img(wom.icon(m,"boss",ic),3)}</i>{esc(wom.name(m))}</li>' for m,v in sorted(((m,v) for m,v in D['bosses'].items() if m not in wom.SKILLING_BOSSES),key=lambda x:-x[1])[:6]),
 AVG=f"{D['averageTotalLevel']:,}",MAXC=f"{D['maxedCombat']:,}",MAXT=f"{D['maxedTotal']:,}",DATE=wom.day(wom.local(D['fetched'])),NRANKS=str(len(D['roles'])))
 row=lambda a,v,c='y',i='':f'<li>{i}<span class="nm rs">{esc(a)}</span><span class="rs {c}">{v}</span></li>'
+PHOTOS=[('nightmare','The gang at Nightmare'),('gwd','Big GWD Sesh'),('inferno','WhyteLotus Inferno!'),('fashionscape','Fashionscape Competition'),('hueycoatl','Hueycoatl Mass'),('hardest-boss',"OSRS's Hardest Boss"),('woodcutting','99 Woodcutting Party!')]
+def photo(n,c):
+    w,h=Image.open(f'photos/{n}-small.webp').size
+    return f'<figure style="--r:{w/h:.3f}"><a href="photos/{n}.webp"><img class="photo" src="photos/{n}-small.webp" width="{w}" height="{h}" alt="{esc(c)}" loading="lazy"></a><figcaption>{esc(c)}</figcaption></figure>'
+R(PHOTOS=''.join(photo(*x) for x in PHOTOS))
 L=D['lastBoss'];none='<li><span class="nm rs">Nothing yet this month</span></li>'
 R(LASTBOSS=f'''<div class="ev" style="margin-bottom:14px"><li style="list-style:none">{img(wom.icon(L['metric'],'boss',ic),2)}<div><h3>{esc(wom.name(L['metric']))}</h3><p>{wom.span(L['start'],L['end'])}. The clan logged {L['total']:,} kills.</p></div></li></div><ul class="rows">{''.join(row(p['name'],f"{p['gained']:,} kills") for p in L['top'])}</ul><a class="link rs" href="https://wiseoldman.net/competitions/{L['id']}">See the full results</a>''' if L else '<p>The first boss week results will show here.</p>',
 EVENTS=json.dumps([[*map(esc,wom.event(e)),e['id'],e['start'],e['end'],img(wom.icon(e['metric'],e['kind'],ic),2)] for e in D['events'][:4]]).replace('</','<\\/'),
@@ -66,5 +71,5 @@ p=p.replace('<title>Bootcamp clan homepage</title>',f"""<title>Bootcamp - Old Sc
 assert 'class="guess"' not in p and 'claude:' not in p
 os.makedirs('../site',exist_ok=True);open('../site/index.html','w').write(p)
 b=Image.open(io.BytesIO(base64.b64decode(ic['buildersBoots']))).convert('RGBA');f=Image.new('RGBA',(32,32));f.paste(b,((32-b.width)//2,(32-b.height)//2));f.resize((96,96),0).save('../site/favicon.png')
-shutil.copy('social.png','../site/social.png')
+shutil.copy('social.png','../site/social.png');shutil.copytree('photos','../site/photos',dirs_exist_ok=True)
 print('Built site/index.html,',len(p),'bytes')
