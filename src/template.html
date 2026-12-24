@@ -28,22 +28,27 @@ a{color:inherit}a:focus-visible{outline:2px solid var(--yellow);outline-offset:2
 .guess{display:inline-block;font-size:15px;line-height:1.4;padding:4px 9px;margin-top:10px;border:2px dashed var(--yellow);background:#2a241b;color:#fff}
 .scroll-panel .guess{border-color:var(--jred);background:#e2d5b4;color:#4d0000}
 .link{color:var(--orange);display:inline-block;padding:10px 0 2px}.link:hover{color:var(--white)}
-/* tabs */
-.bar{position:sticky;top:0;z-index:5;background:var(--tab);border-bottom:2px solid var(--ink);box-shadow:inset 0 -2px 0 #5d5241}
-.bar .in{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.bar b{font-weight:400;font-size:32px;color:var(--yellow)}.bar a{text-decoration:none;display:flex;gap:12px;align-items:center;min-height:48px}
-.bar ul{display:flex;gap:4px}.bar li a{padding:0 14px;color:var(--orange);background:#494034;border:2px solid var(--ink);box-shadow:inset 2px 2px 0 #6b5f4b,inset -2px -2px 0 #2e281f;min-height:44px;margin:4px 0}.bar li a:hover{color:var(--white)}
+/* top bar and menu */
+.bar{position:sticky;top:0;z-index:5;background:url(@@STONE@@) 0 0/128px;border-bottom:2px solid var(--ink);box-shadow:inset 0 2px 0 #6b5f4b,inset 0 -2px 0 #857658,0 4px 0 rgba(0,0,0,.35)}
+.bar .in{display:flex;justify-content:space-between;align-items:stretch;gap:16px;min-height:60px}
+.bar a{text-decoration:none;display:flex;align-items:center}.bar .in>a{gap:12px}.bar b{font-weight:400;font-size:32px;color:var(--yellow)}
+.bar ul{display:flex;height:100%}.bar li{display:flex}.bar li a{position:relative;padding:0 12px 4px;color:var(--orange)}.bar li a:hover{color:var(--white)}
+.bar li a[aria-current]{color:var(--yellow)}.bar li a::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:4px}.bar li a:hover::after{background:#857658}.bar li a[aria-current]::after{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
+.burger{display:none;align-self:center;width:48px;height:44px;padding:0;cursor:pointer;background:#5d5447;border:2px solid var(--ink);box-shadow:inset 2px 2px 0 #857658,inset -2px -2px 0 #3a3329}
+.burger i,.burger i::before,.burger i::after{content:"";display:block;width:24px;height:4px;margin:auto;background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}.burger i{position:relative}.burger i::before,.burger i::after{position:absolute;top:-8px}.burger i::after{top:8px}
+.open .burger i{background:none;box-shadow:none}.open .burger i::before,.open .burger i::after{top:0;transform:rotate(45deg);box-shadow:none}.open .burger i::after{transform:rotate(-45deg)}
+.burger:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 /* hero */
-.hero{background:url(@@SCENE@@) 50% 100%/1920px 750px no-repeat,linear-gradient(#1d1420 50%,#624220 0);image-rendering:pixelated;border-bottom:4px solid var(--ink);min-height:690px;display:flex}
-.hero .in{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-block:52px 26px}
-h1{font-size:96px;color:var(--yellow);text-shadow:4px 4px 0 var(--ink);max-width:7em;line-height:.9;text-wrap:balance}
-.pitch>p{font-size:20px;line-height:1.5;max-width:34em;margin:16px 0 24px;color:#fff;text-shadow:1px 1px 0 var(--ink);max-width:36ch}
+.hero{background:url(@@SCENE@@) 50% calc(100% + 30px)/1920px 750px no-repeat,linear-gradient(#1d1420 50%,#624220 0);image-rendering:pixelated;border-bottom:4px solid var(--ink);display:flex}
+.hero .in{display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding-block:32px 18px}
+h1{font-size:80px;color:var(--yellow);text-shadow:4px 4px 0 var(--ink);max-width:7em;line-height:.9;text-wrap:balance}
+.pitch>p{font-size:20px;line-height:1.5;max-width:34em;margin:14px 0 18px;color:#fff;text-shadow:1px 1px 0 var(--ink);max-width:36ch}
 .menu{display:inline-block;background:#5d5447;border:2px solid var(--ink);outline:2px solid #5d5447;padding:2px;min-width:min(400px,100%)}
 .menu h2{background:var(--ink);color:#c6b89d;font-size:32px;padding:2px 8px 4px;text-shadow:none}
 .menu a{display:block;padding:7px 8px;color:var(--white);text-decoration:none}.menu a:hover,.menu a:focus-visible{background:#756a5a}
 .n{color:var(--yellow)}.s{color:var(--cyan)}.i{color:var(--item)}
 .tiers{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px 4px}
-.tiers li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;color:var(--item);text-align:center}
+.tiers img{zoom:.6667}.tiers li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;color:var(--item);text-align:center}
 section,.stats{margin-top:44px}
 /* stats */
 .stats dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -77,14 +82,14 @@ section,.stats{margin-top:44px}
 footer{margin-top:52px;background:#0c0b09;padding:26px 0 40px;font-size:15px;color:#b9ae95}footer p+p{margin-top:8px}
 @media(min-width:1921px){.hero{background-size:2560px 1000px}}
 @media(max-width:900px){.two,.ranks,.help{grid-template-columns:minmax(0,1fr)}.stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.inv{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.bar .in{flex-direction:column;gap:0;padding-bottom:4px}.bar>.in>a{min-height:38px}.rs,h3,.menu h2{font-size:24px}h1{font-size:48px;line-height:1;text-shadow:3px 3px 0 var(--ink)}h2{font-size:32px}.bar b{font-size:32px}.bar li a{padding:0 10px;font-size:24px}html{scroll-padding-top:100px}
-.hero{background:url(@@SCENE@@) 71% calc(100% - 140px)/1280px 500px no-repeat,linear-gradient(#1d1420 calc(100% - 200px),#624220 0)}.hero .in{padding-top:30px}.pitch{padding-bottom:210px}
+@media(max-width:700px){.burger{display:block}.bar nav{display:none;position:absolute;left:0;right:0;top:100%;background:#5d5447;border:2px solid var(--ink);border-width:2px 0;box-shadow:inset 0 2px 0 #857658,0 8px 0 rgba(0,0,0,.35);max-height:calc(100vh - 62px);overflow:auto}.bar.open nav{display:block}.bar ul{flex-direction:column;height:auto;padding:4px 0}.bar li a{flex:1;min-height:50px;padding:0 20px;font-size:32px}.bar li+li{border-top:2px solid #4a4237}.bar li a:hover,.bar li a:focus-visible{background:#756a5a}.bar li a::after{display:none}.bar li a[aria-current]{background:#3a3329}.rs,h3,.menu h2{font-size:24px}h1{font-size:48px;line-height:1;text-shadow:3px 3px 0 var(--ink)}h2{font-size:32px}.bar b{font-size:32px}
+.hero{background:url(@@SCENE@@) 71% calc(100% - 100px)/960px 375px no-repeat,linear-gradient(#1d1420 calc(100% - 200px),#624220 0)}.hero .in{padding-top:24px;gap:0}.pitch{padding-bottom:125px}
 .tiers{grid-template-columns:repeat(10,minmax(0,1fr))}.tiers li{grid-column:span 2}.tiers li:nth-child(6){grid-column:2/span 2}.tiers .rs{font-size:16px;text-shadow:1px 1px 0 var(--ink)}.tiers img{zoom:.6667}.tiers li{gap:6px}
 .stats dl{gap:8px}.cell{padding:12px 8px}.cell dd{font-size:32px}.cell dt{font-size:24px}.stats .cell div{flex-direction:column;align-items:flex-start;gap:8px}
 .body{padding:14px 6px 8px}.inv{gap:6px}.inv li{padding-inline:0}.inv li{font-size:24px}.sum{grid-template-columns:minmax(0,1fr)}.join h2{font-size:32px}.help li{grid-template-columns:64px minmax(0,1fr);gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header class="bar" id="top"><div class="in"><a href="#top">@@LOGO@@<b class="rs">Bootcamp</b></a><nav aria-label="Main"><ul><li><a class="rs" href="#events">Events</a></li><li><a class="rs" href="#members">Members</a></li><li><a class="rs" href="#ranks">Ranks</a></li><li><a class="rs" href="#join">Join</a></li></ul></nav></div></header>
+<header class="bar" id="top"><div class="in"><a href="#top">@@LOGO@@<b class="rs">Bootcamp</b></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul><li><a class="rs" href="#events">Events</a></li><li><a class="rs" href="#members">Members</a></li><li><a class="rs" href="#ranks">Ranks</a></li><li><a class="rs" href="#join">Join</a></li></ul></nav></div></header>
 <div class="hero"><div class="in"><div class="pitch"><h1>Learn to PvM with Bootcamp</h1><p>A friendly Old School RuneScape clan for everyone from complete beginners to grandmasters. Come and learn a boss, or help someone else learn theirs.</p>
 <nav class="menu" aria-label="Quick links"><h2>Choose Option</h2><a class="rs" href="https://discord.com/invite/3hx3jBcs7Z">Join <span class="n">Bootcamp Discord</span></a><a class="rs" href="#events">View <span class="s">Upcoming events</span></a><a class="rs" href="#ranks">Examine <span class="i">Clan ranks</span></a></nav></div>
 <ul class="tiers" aria-label="Nine tiers of scimitar, from bronze to dragon">@@TIERS@@</ul></div></div>
@@ -112,6 +117,9 @@ footer{margin-top:52px;background:#0c0b09;padding:26px 0 40px;font-size:15px;col
 </main>
 <footer><div class="in"><p>Bootcamp is listed as 10Boot Bootcamp on <a href="https://wiseoldman.net/groups/14142">Wise Old Man</a>, which supplies all the figures here.</p><p>This is a fan-made site. Old School RuneScape and its item and rank icons belong to Jagex, which does not run or endorse this site. Icons come from the OSRS Wiki through <a href="https://github.com/Dava96/osrs-icons">osrs-icons</a> (CC BY-NC-SA 3.0). Fonts are built from <a href="https://github.com/RuneStar/fonts">RuneStar fonts</a> (CC0). Colours follow the <a href="https://skelspanels.com/osrs/styleguide/">SkelsPanels OSRS Style Guide</a>.</p></div></footer>
 <script>{
+const bar=document.querySelector('.bar'),burger=bar.querySelector('.burger'),menu=o=>{bar.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>menu(burger.contains(e.target)&&!bar.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('open')){menu(false);burger.focus()}});
 const now=Date.now(),f=(d,o)=>new Intl.DateTimeFormat('en-GB',o).format(d),w={weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'};
 document.getElementById('ev').innerHTML=[['Slayer','Skill of the Week',171312,'2026-12-25T23:00Z','2027-01-01T23:00Z',`@@SLAY@@`],['Corrupted Gauntlet','Boss of the Week',171314,'2027-01-15T23:00Z','2027-01-22T23:00Z',`@@CG@@`]].map(([t,k,id,a,b,im])=>{a=new Date(a);b=new Date(b);const h=Math.ceil((a-now)/36e5),[s,c]=now>b?['Finished','#9f9f9f']:now>=a?['On now','#0dc10d']:[h<48?`Starts in ${h} hour${h>1?'s':''}`:`Starts in ${Math.round(h/24)} days`,'#ffff00'];
 return `<li class="cell">${im}<div style="display:block"><h3>${t}</h3><p>${k}</p><p>${f(a,w)} to ${f(b,w)}, your time</p><p class="rs" style="color:${c};margin-top:8px">${s}</p><a class="link rs" href="https://wiseoldman.net/competitions/${id}">Event page</a></div></li>`}).join('');
