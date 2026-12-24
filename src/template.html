@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bootcamp clan homepage</title>
+<meta name="claude:search" content="Homepage draft for Bootcamp, an Old School RuneScape PvM clan, styled like the game's own interface: stone panels, orange and yellow pixel text, inventory icons, a right-click menu, a chatbox and a quest scroll. Shows clan stats, events, achievements, top gains, ranks and how to join.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"RS Plain";src:url(data:font/woff2;base64,@@PLAIN@@)}
+@font-face{font-family:"RS Bold";src:url(data:font/woff2;base64,@@BOLD@@)}
+@font-face{font-family:"RS Quill";src:url(data:font/woff2;base64,@@QUILL@@)}
+/* The pixel fonts stay sharp only at multiples of 16px (24px on high-density phones). */
+:root{color-scheme:dark;--orange:#ff981f;--yellow:#ffff00;--white:#fff;--green:#0dc10d;--stack:#26e37d;--item:#ff9040;--cyan:#00ffff;--stone:#494034;--tab:#3a3329;--ink:#000001;--parch:#cbba95;--jred:#800000;--jblue:#000080}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#14130f;color:#e8e2d0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.rs{font-family:"RS Plain",sans-serif;font-weight:400;text-shadow:2px 2px 0 var(--ink)}h1,h2,h3,.bar b,.inv b{font-family:"RS Bold",sans-serif}
+.rs{font-size:32px;line-height:1}
+h1,h2{color:var(--orange);line-height:1}
+h2{font-size:48px}h3{font-size:32px;line-height:1;color:var(--orange)}
+img{image-rendering:pixelated;display:block;flex:none}
+a{color:inherit}a:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.in{width:min(1200px,100% - 32px);margin-inline:auto}
+.panel,.scroll-panel{border:14px solid;image-rendering:pixelated}
+.panel{border-image:url(@@FRAME@@) 7 fill/14px round;background:url(@@STONE@@) 0 0/128px padding-box}
+.scroll-panel{border-image:url(@@PFRAME@@) 7/14px round;background:url(@@PARCH@@) 0 0/128px padding-box;color:#1a1208}
+.title{margin:-2px -2px 0;padding:8px 12px;border-bottom:2px solid #2b251c;box-shadow:0 2px 0 #655a47;text-align:center}
+.body{padding:16px 10px 10px}
+.guess{display:inline-block;font-size:15px;line-height:1.4;padding:4px 9px;margin-top:10px;border:2px dashed var(--yellow);background:#2a241b;color:#fff}
+.scroll-panel .guess{border-color:var(--jred);background:#e2d5b4;color:#4d0000}
+.link{color:var(--orange);display:inline-block;padding:10px 0 2px}.link:hover{color:var(--white)}
+/* tabs */
+.bar{position:sticky;top:0;z-index:5;background:var(--tab);border-bottom:2px solid var(--ink);box-shadow:inset 0 -2px 0 #5d5241}
+.bar .in{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar b{font-weight:400;font-size:32px;color:var(--yellow)}.bar a{text-decoration:none;display:flex;gap:12px;align-items:center;min-height:48px}
+.bar ul{display:flex;gap:4px}.bar li a{padding:0 14px;color:var(--orange);background:#494034;border:2px solid var(--ink);box-shadow:inset 2px 2px 0 #6b5f4b,inset -2px -2px 0 #2e281f;min-height:44px;margin:4px 0}.bar li a:hover{color:var(--white)}
+/* hero */
+.hero{background:url(@@SCENE@@) 50% 100%/1920px 750px no-repeat,linear-gradient(#1d1420 50%,#624220 0);image-rendering:pixelated;border-bottom:4px solid var(--ink);min-height:690px;display:flex}
+.hero .in{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-block:52px 26px}
+h1{font-size:96px;color:var(--yellow);text-shadow:4px 4px 0 var(--ink);max-width:7em;line-height:.9;text-wrap:balance}
+.pitch>p{font-size:20px;line-height:1.5;max-width:34em;margin:16px 0 24px;color:#fff;text-shadow:1px 1px 0 var(--ink);max-width:36ch}
+.menu{display:inline-block;background:#5d5447;border:2px solid var(--ink);outline:2px solid #5d5447;padding:2px;min-width:min(400px,100%)}
+.menu h2{background:var(--ink);color:#c6b89d;font-size:32px;padding:2px 8px 4px;text-shadow:none}
+.menu a{display:block;padding:7px 8px;color:var(--white);text-decoration:none}.menu a:hover,.menu a:focus-visible{background:#756a5a}
+.n{color:var(--yellow)}.s{color:var(--cyan)}.i{color:var(--item)}
+.tiers{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px 4px}
+.tiers li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;color:var(--item);text-align:center}
+section,.stats{margin-top:44px}
+/* stats */
+.stats dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cell{background:#3a3329;border:2px solid #2b251c;box-shadow:inset -2px -2px 0 #5d5241;padding:16px}
+.cell div{display:flex;gap:16px;align-items:center}.cell dt{color:var(--orange)}.cell dd{font-size:48px;line-height:.95}
+.stats .cell span{display:flex;flex-direction:column-reverse}
+.note{font-size:15px;color:#d5c9ae;margin-top:14px}
+.y{color:var(--yellow)}.w{color:var(--white)}.g{color:var(--stack)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.ev{display:grid;gap:14px}.ev li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
+.ev li>img,.inv img{justify-self:center}
+.rows li{display:flex;align-items:center;gap:12px;padding:8px 10px;min-height:42px}.rows li:nth-child(odd){background:#3a3329}
+.rows li>:last-child{margin-left:auto;text-align:right;flex:none}.rows .nm{color:var(--orange);flex:1}
+.sub{margin:22px 0 8px}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.help li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center}.help img{justify-self:center}.help h3{margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:4px 22px 6px;background:#7c1d1b;color:var(--orange);border:2px solid var(--ink);box-shadow:inset 2px 2px 0 #a8403c,inset -2px -2px 0 #4d100f;text-decoration:none;margin-top:12px}.btn:hover{color:var(--white)}.scroll-panel .btn{text-shadow:2px 2px 0 var(--ink)}
+.social{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center}.social .link{padding:10px 0}
+/* inventory */
+.inv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.inv li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 6px 14px;text-align:center;color:var(--orange)}
+.inv i{height:93px;display:flex;align-items:center}.inv b{position:absolute;left:10px;top:6px;font-weight:400;font-size:32px;color:var(--yellow)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;color:var(--orange)}
+/* chat */
+.chat li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;color:#000}.chat .rs,.scroll-panel h2,.scroll-panel h3{text-shadow:none}
+.chat time{color:var(--jred);flex:none}.chat b{font-weight:400;color:var(--jblue)}.scroll-panel .link{color:var(--jred)}
+/* ranks */
+.ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}.ranks .guess{margin-bottom:16px}
+/* join */
+.join .in{max-width:900px}.join h2{font-family:"RS Quill",serif;color:var(--jred);text-align:center;font-size:64px;padding:14px 0 6px}.join ol{padding:12px clamp(4px,4vw,44px) 24px;display:grid;gap:24px}
+.join h3{color:var(--jblue);margin-bottom:4px}.join p{font-size:18px}
+footer{margin-top:52px;background:#0c0b09;padding:26px 0 40px;font-size:15px;color:#b9ae95}footer p+p{margin-top:8px}
+@media(min-width:1921px){.hero{background-size:2560px 1000px}}
+@media(max-width:900px){.two,.ranks,.help{grid-template-columns:minmax(0,1fr)}.stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.inv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.bar .in{flex-direction:column;gap:0;padding-bottom:4px}.bar>.in>a{min-height:38px}.rs,h3,.menu h2{font-size:24px}h1{font-size:48px;line-height:1;text-shadow:3px 3px 0 var(--ink)}h2{font-size:32px}.bar b{font-size:32px}.bar li a{padding:0 10px;font-size:24px}html{scroll-padding-top:100px}
+.hero{background:url(@@SCENE@@) 71% calc(100% - 140px)/1280px 500px no-repeat,linear-gradient(#1d1420 calc(100% - 200px),#624220 0)}.hero .in{padding-top:30px}.pitch{padding-bottom:210px}
+.tiers{grid-template-columns:repeat(10,minmax(0,1fr))}.tiers li{grid-column:span 2}.tiers li:nth-child(6){grid-column:2/span 2}.tiers .rs{font-size:16px;text-shadow:1px 1px 0 var(--ink)}.tiers img{zoom:.6667}.tiers li{gap:6px}
+.stats dl{gap:8px}.cell{padding:12px 8px}.cell dd{font-size:32px}.cell dt{font-size:24px}.stats .cell div{flex-direction:column;align-items:flex-start;gap:8px}
+.body{padding:14px 6px 8px}.inv{gap:6px}.inv li{padding-inline:0}.inv li{font-size:24px}.sum{grid-template-columns:minmax(0,1fr)}.join h2{font-size:32px}.help li{grid-template-columns:64px minmax(0,1fr);gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="bar" id="top"><div class="in"><a href="#top">@@LOGO@@<b class="rs">Bootcamp</b></a><nav aria-label="Main"><ul><li><a class="rs" href="#events">Events</a></li><li><a class="rs" href="#members">Members</a></li><li><a class="rs" href="#ranks">Ranks</a></li><li><a class="rs" href="#join">Join</a></li></ul></nav></div></header>
+<div class="hero"><div class="in"><div class="pitch"><h1>Learn to PvM with Bootcamp</h1><p>A friendly Old School RuneScape clan for everyone from complete beginners to grandmasters. Come and learn a boss, or help someone else learn theirs.</p>
+<nav class="menu" aria-label="Quick links"><h2>Choose Option</h2><a class="rs" href="https://discord.com/invite/3hx3jBcs7Z">Join <span class="n">Bootcamp Discord</span></a><a class="rs" href="#events">View <span class="s">Upcoming events</span></a><a class="rs" href="#ranks">Examine <span class="i">Clan ranks</span></a></nav></div>
+<ul class="tiers" aria-label="Nine tiers of scimitar, from bronze to dragon">@@TIERS@@</ul></div></div>
+<main><div class="in">
+<section class="panel" id="help"><h2 class="title">What you'll find here</h2><div class="body"><ul class="help">
+<li class="cell">@@I1@@<div style="display:block"><h3>Free 1-on-1 help</h3><p>Open a Get Help ticket on Discord and someone will teach you the PvM you're stuck on.</p></div></li>
+<li class="cell">@@I2@@<div style="display:block"><h3>Beginner raids and bosses</h3><p>Volunteer Teachers guide you through events without carrying you, and every question is welcome.</p></div></li>
+<li class="cell">@@I3@@<div style="display:block"><h3>Clear loot rules</h3><p>Our Discord guidelines cover splits, free-for-all and Ironman splitting, so everyone knows before the trip starts.</p></div></li>
+<li class="cell">@@I4@@<div style="display:block"><h3>Company while you play</h3><p>Hop into a voice channel, share a drop, or watch members stream.</p></div></li></ul></div></section>
+<div class="stats panel"><h2 class="title">Clan stats</h2><div class="body"><dl>@@STATS@@</dl><p class="note">Clan totals from <a href="https://wiseoldman.net/groups/14142">Wise Old Man</a>, read on 24 December 2026.</p></div></div>
+<section id="events" class="two"><div class="panel"><h2 class="title">Upcoming events</h2><div class="body"><ul class="ev" id="ev"></ul></div></div>
+<div class="panel"><h2 class="title">Last boss week</h2><div class="body"><div class="ev" style="margin-bottom:14px"><li style="list-style:none">@@KRIL@@<div><h3>K'ril Tsutsaroth</h3><p>12 to 19 December 2026. The clan logged 2,042 kills.</p></div></li></div><ul class="rows">@@KC@@</ul><a class="link rs" href="https://wiseoldman.net/competitions/168342">See the full results</a></div></div></section>
+<section class="panel"><h2 class="title">What the average member has killed</h2><div class="body"><ul class="inv">@@INV@@</ul>
+<div class="sum rs"><p>Average total level: <span class="y">2,114</span></p><p>Maxed combat: <span class="y">50</span></p><p>Maxed in every skill: <span class="y">17</span></p></div><p class="note">Average kills per member at six of the clan's most-killed combat bosses. Wise Old Man, 24 December 2026.</p></div></section>
+<section id="members" class="two"><div class="scroll-panel chat"><h2 class="title" style="color:var(--jred);border-color:#8d7b55;box-shadow:none">Recent achievements</h2><div class="body"><ul>@@ACH@@</ul><a class="link rs" href="https://wiseoldman.net/groups/14142/achievements">See all achievements</a></div></div>
+<div class="panel"><h2 class="title">Top gains this month</h2><div class="body"><p>Past month to 24 December 2026.</p><h3 class="sub">Most bossing (EHB)</h3><ul class="rows">@@EHB@@</ul><h3 class="sub">Most experience</h3><ul class="rows">@@XP@@</ul></div></div></section>
+<section id="ranks" class="panel"><h2 class="title">Clan ranks</h2><div class="body"><p>All 18 ranks in the clan's own order, highest first. Member counts read on 24 December 2026.</p><div class="ranks">@@RANKS@@</div></div></section>
+</div>
+<section class="join" id="join"><div class="in"><div class="scroll-panel"><h2>Joining Bootcamp</h2><ol>
+<li><h3>1. Join the Discord</h3><p>Verify when you arrive to open up all the channels.</p><a class="btn rs" href="https://discord.com/invite/3hx3jBcs7Z">Join Discord</a></li>
+<li><h3>2. Introduce yourself</h3><p>Tell us your OSRS story and what you want to learn. Then set your roles to hear about raids and events.</p></li>
+<li><h3>3. Get stuck in</h3><p>Come to an event, or open a Get Help ticket for 1-on-1 teaching. Every experience level is welcome.</p></li>
+<li><h3>4. Find us in game</h3><p>Our home world is 500 and the clan chat is called Bootcamp.</p></li></ol></div></div></section>
+<section class="in"><div class="panel"><h2 class="title">Watch 10Boot</h2><div class="body"><p style="text-align:center">Boss guides, tips and live streams from the clan's owner.</p><div class="social"><a class="link rs" href="https://www.youtube.com/@10boot">YouTube</a><a class="link rs" href="https://www.twitch.tv/10boottv">Twitch</a><a class="link rs" href="https://x.com/10BootOSRS">X</a><a class="link rs" href="https://www.tiktok.com/@10bootosrs">TikTok</a><a class="link rs" href="https://www.facebook.com/profile.php?id=61589305412547">Facebook</a></div></div></div></section>
+</main>
+<footer><div class="in"><p>Bootcamp is listed as 10Boot Bootcamp on <a href="https://wiseoldman.net/groups/14142">Wise Old Man</a>, which supplies all the figures here.</p><p>This is a fan-made site. Old School RuneScape and its item and rank icons belong to Jagex, which does not run or endorse this site. Icons come from the OSRS Wiki through <a href="https://github.com/Dava96/osrs-icons">osrs-icons</a> (CC BY-NC-SA 3.0). Fonts are built from <a href="https://github.com/RuneStar/fonts">RuneStar fonts</a> (CC0). Colours follow the <a href="https://skelspanels.com/osrs/styleguide/">SkelsPanels OSRS Style Guide</a>.</p></div></footer>
+<script>{
+const now=Date.now(),f=(d,o)=>new Intl.DateTimeFormat('en-GB',o).format(d),w={weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'};
+document.getElementById('ev').innerHTML=[['Slayer','Skill of the Week',171312,'2026-12-25T23:00Z','2027-01-01T23:00Z',`@@SLAY@@`],['Corrupted Gauntlet','Boss of the Week',171314,'2027-01-15T23:00Z','2027-01-22T23:00Z',`@@CG@@`]].map(([t,k,id,a,b,im])=>{a=new Date(a);b=new Date(b);const h=Math.ceil((a-now)/36e5),[s,c]=now>b?['Finished','#9f9f9f']:now>=a?['On now','#0dc10d']:[h<48?`Starts in ${h} hour${h>1?'s':''}`:`Starts in ${Math.round(h/24)} days`,'#ffff00'];
+return `<li class="cell">${im}<div style="display:block"><h3>${t}</h3><p>${k}</p><p>${f(a,w)} to ${f(b,w)}, your time</p><p class="rs" style="color:${c};margin-top:8px">${s}</p><a class="link rs" href="https://wiseoldman.net/competitions/${id}">Event page</a></div></li>`}).join('');
+}</script></body></html>
