@@ -4,10 +4,19 @@ The homepage for Bootcamp, an Old School RuneScape PvM clan.
 
 ## Making a change
 
-1. Edit the wording or layout in `src/template.html`. Stats, achievements and ranks are in `src/build.py`.
+1. Edit the wording or layout in `src/template.html`. Don't edit the clan figures, which are fetched (see below).
 2. Commit to `main`. GitHub builds and publishes the site by itself.
 
 To preview on your own computer, run `pip install pillow`, then `python3 src/build.py`, and open `site/index.html`.
+
+## Clan figures
+
+Stats, events, achievements, gains and rank counts come from Wise Old Man once a day, at about 05:23 UTC. The figures are saved in `data/wom.json` and the site is then published again.
+
+If Wise Old Man can't be reached or sends something odd, the run fails and the site keeps the last good figures. To refresh by hand, open the Actions tab, pick "Build and publish the site" and press "Run workflow".
+
+- `src/fetch.py` gets the figures
+- `src/wom.py` holds boss names, icons and wording
 
 ## Credits
 

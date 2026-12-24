@@ -2,22 +2,50 @@ name: Build and publish the site
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 5 * * *' # every day at 05:23 UTC, for new Wise Old Man figures
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  # Saves new figures to data/wom.json. If this fails, nothing is published and the site keeps the last good ones.
+  refresh:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: python3 src/fetch.py
+      - name: Save the new figures
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/wom.json
+          git commit -m 'Refresh the Wise Old Man figures'
+          git pull --rebase origin main
+          git push origin HEAD:main
+  deploy:
+    needs: refresh
+    if: ${{ !cancelled() && needs.refresh.result != 'failure' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - run: pip install pillow==13.0.0
       - run: python3 src/build.py
       - uses: actions/configure-pages@v6

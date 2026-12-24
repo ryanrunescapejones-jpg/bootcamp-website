@@ -1,0 +1,295 @@
+{
+ "fetched": "2026-12-24T16:26:10+00:00",
+ "members": 489,
+ "exp": 67901396390,
+ "ehp": 181227.6822,
+ "ehb": 61192.67085,
+ "averageTotalLevel": 2114,
+ "maxedCombat": 50,
+ "maxedTotal": 17,
+ "bosses": {
+  "abyssal_sire": 95,
+  "alchemical_hydra": 108,
+  "amoxliatl": 26,
+  "araxxor": 123,
+  "artio": 23,
+  "barrows_chests": 115,
+  "brutus": 209,
+  "bryophyta": 4,
+  "callisto": 16,
+  "calvarion": 36,
+  "cerberus": 107,
+  "chambers_of_xeric": 22,
+  "chambers_of_xeric_challenge_mode": 3,
+  "chaos_elemental": 10,
+  "chaos_fanatic": 14,
+  "commander_zilyana": 26,
+  "corporeal_beast": 7,
+  "crazy_archaeologist": 19,
+  "dagannoth_prime": 42,
+  "dagannoth_rex": 80,
+  "dagannoth_supreme": 40,
+  "deranged_archaeologist": 16,
+  "doom_of_mokhaiotl": 24,
+  "duke_sucellus": 139,
+  "general_graardor": 41,
+  "giant_mole": 100,
+  "grotesque_guardians": 65,
+  "hespori": 27,
+  "kalphite_queen": 24,
+  "king_black_dragon": 55,
+  "kraken": 335,
+  "kreearra": 10,
+  "kril_tsutsaroth": 20,
+  "lunar_chests": 102,
+  "mad_angel": 39,
+  "maggot_king": 46,
+  "mimic": 1,
+  "nex": 28,
+  "nightmare": 5,
+  "phosanis_nightmare": 11,
+  "obor": 4,
+  "phantom_muspah": 77,
+  "sarachnis": 87,
+  "scorpia": 8,
+  "scurrius": 96,
+  "shellbane_gryphon": 91,
+  "skotizo": 11,
+  "sol_heredit": 1,
+  "spindel": 27,
+  "tempoross": 69,
+  "the_gauntlet": 13,
+  "the_corrupted_gauntlet": 59,
+  "the_fractured_archive": 11,
+  "the_hueycoatl": 47,
+  "the_leviathan": 62,
+  "the_royal_titans": 107,
+  "the_whisperer": 43,
+  "theatre_of_blood": 14,
+  "theatre_of_blood_hard_mode": 2,
+  "thermonuclear_smoke_devil": 78,
+  "tombs_of_amascut": 19,
+  "tombs_of_amascut_expert": 32,
+  "tzkal_zuk": 0,
+  "tztok_jad": 3,
+  "vardorvis": 143,
+  "venenatis": 15,
+  "vetion": 11,
+  "vorkath": 248,
+  "wintertodt": 145,
+  "yama": 92,
+  "zalcano": 41,
+  "zulrah": 218
+ },
+ "roles": [
+  {
+   "role": "owner",
+   "count": 1
+  },
+  {
+   "role": "deputy_owner",
+   "count": 3
+  },
+  {
+   "role": "general",
+   "count": 2
+  },
+  {
+   "role": "officer",
+   "count": 7
+  },
+  {
+   "role": "coordinator",
+   "count": 2
+  },
+  {
+   "role": "magician",
+   "count": 1
+  },
+  {
+   "role": "kitten",
+   "count": 1
+  },
+  {
+   "role": "gnome_child",
+   "count": 2
+  },
+  {
+   "role": "iron",
+   "count": 12
+  },
+  {
+   "role": "beast",
+   "count": 1
+  },
+  {
+   "role": "competitor",
+   "count": 1
+  },
+  {
+   "role": "knight",
+   "count": 1
+  },
+  {
+   "role": "expert",
+   "count": 1
+  },
+  {
+   "role": "inquisitor",
+   "count": 6
+  },
+  {
+   "role": "ninja",
+   "count": 15
+  },
+  {
+   "role": "striker",
+   "count": 47
+  },
+  {
+   "role": "duellist",
+   "count": 208
+  },
+  {
+   "role": "squire",
+   "count": 178
+  }
+ ],
+ "events": [
+  {
+   "id": 171312,
+   "title": "Skill of the Week - Slayer!",
+   "metric": "slayer",
+   "kind": "skill",
+   "start": "2026-12-25T23:00:00.000Z",
+   "end": "2027-01-01T23:00:00.000Z"
+  },
+  {
+   "id": 171314,
+   "title": "Boss of the Week - Corrupted Gauntlet!",
+   "metric": "the_corrupted_gauntlet",
+   "kind": "boss",
+   "start": "2027-01-15T23:00:00.000Z",
+   "end": "2027-01-22T23:00:00.000Z"
+  }
+ ],
+ "lastBoss": {
+  "id": 168342,
+  "title": "BotW-K’ril Tsutsaroth",
+  "metric": "kril_tsutsaroth",
+  "kind": "boss",
+  "start": "2026-12-12T23:00:00.000Z",
+  "end": "2026-12-19T23:00:00.000Z",
+  "total": 2042,
+  "top": [
+   {
+    "name": "NomoBoxx",
+    "gained": 538
+   },
+   {
+    "name": "Strong Kid",
+    "gained": 426
+   },
+   {
+    "name": "proclutch210",
+    "gained": 195
+   },
+   {
+    "name": "Wh1t3nite67",
+    "gained": 116
+   },
+   {
+    "name": "toi t",
+    "gained": 115
+   }
+  ]
+ },
+ "ehbGains": [
+  {
+   "name": "Sir Inerror",
+   "gained": 89.91582
+  },
+  {
+   "name": "dironedcrab",
+   "gained": 70.75491
+  },
+  {
+   "name": "Omni Kaiser",
+   "gained": 62.90475
+  },
+  {
+   "name": "RazeIsDumb",
+   "gained": 58.88716
+  }
+ ],
+ "xpGains": [
+  {
+   "name": "Sir Inerror",
+   "gained": 31311375
+  },
+  {
+   "name": "Quirke",
+   "gained": 30818198
+  },
+  {
+   "name": "RazeIsDumb",
+   "gained": 24998226
+  },
+  {
+   "name": "Omni Kaiser",
+   "gained": 23573771
+  }
+ ],
+ "achievements": [
+  {
+   "name": "rement",
+   "title": "200m Overall Exp.",
+   "date": "2026-12-23T22:27:54.668Z"
+  },
+  {
+   "name": "Zxguy5000",
+   "title": "Base 90 Stats",
+   "date": "2026-12-22T23:56:42.551Z"
+  },
+  {
+   "name": "Remi Rose",
+   "title": "99 Construction",
+   "date": "2026-12-22T14:11:58.811Z"
+  },
+  {
+   "name": "Dota4life",
+   "title": "500 Collections Logged",
+   "date": "2026-12-21T21:52:27.167Z"
+  },
+  {
+   "name": "Slowd",
+   "title": "100m Overall Exp.",
+   "date": "2026-12-21T17:28:23.711Z"
+  },
+  {
+   "name": "RazeIsDumb",
+   "title": "1k Alchemical Hydra kills",
+   "date": "2026-12-21T14:12:47.394Z"
+  },
+  {
+   "name": "Pooleu",
+   "title": "500 Araxxor kills",
+   "date": "2026-12-20T23:57:05.119Z"
+  },
+  {
+   "name": "abyssx",
+   "title": "500 Kraken kills",
+   "date": "2026-12-20T16:30:48.480Z"
+  },
+  {
+   "name": "Sir Inerror",
+   "title": "100m Overall Exp.",
+   "date": "2026-12-20T16:17:05.229Z"
+  },
+  {
+   "name": "Pellenelle",
+   "title": "1k Clue Scrolls (All)",
+   "date": "2026-12-20T10:56:06.263Z"
+  }
+ ]
+}
