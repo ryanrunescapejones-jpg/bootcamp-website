@@ -11,7 +11,7 @@ To preview on your own computer, run `pip install pillow`, then `python3 src/bui
 
 ## Clan figures
 
-Stats, events, achievements, gains and rank counts come from Wise Old Man once a day, at about 05:23 UTC. The figures are saved in `data/wom.json` and the site is then published again.
+Stats, events, achievements, gains and rank counts come from Wise Old Man once a day, at about 05:23 UTC, or at 10:23 or 14:23 if the earlier run was missed or failed. The figures are saved in `data/wom.json` and the site is then published again.
 
 If Wise Old Man can't be reached or sends something odd, the run fails and the site keeps the last good figures. To refresh by hand, open the Actions tab, pick "Build and publish the site" and press "Run workflow".
 

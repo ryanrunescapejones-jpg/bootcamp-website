@@ -3,7 +3,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '23 5 * * *' # every day at 05:23 UTC, for new Wise Old Man figures
+    # New Wise Old Man figures once a day. GitHub can delay or drop a scheduled run, so the
+    # later times are spares: they do nothing when the figures are already from today (UTC).
+    - cron: '23 5,10,14 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,12 +20,21 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+    outputs:
+      needed: ${{ steps.check.outputs.needed }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - run: python3 src/fetch.py
+      - id: check
+        name: Check whether today's figures are already in
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && grep -q "\"fetched\": \"$(date -u +%F)" data/wom.json
+          then echo needed=false; else echo needed=true; fi | tee -a "$GITHUB_OUTPUT"
+      - if: steps.check.outputs.needed == 'true'
+        run: python3 src/fetch.py
       - name: Save the new figures
+        if: steps.check.outputs.needed == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -33,7 +44,7 @@ jobs:
           git push origin HEAD:main
   deploy:
     needs: refresh
-    if: ${{ !cancelled() && needs.refresh.result != 'failure' }}
+    if: ${{ !cancelled() && needs.refresh.result != 'failure' && needs.refresh.outputs.needed != 'false' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
