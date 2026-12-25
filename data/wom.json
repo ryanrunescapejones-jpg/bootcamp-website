@@ -1,9 +1,9 @@
 {
- "fetched": "2026-12-24T16:27:43+00:00",
+ "fetched": "2026-12-25T09:32:00+00:00",
  "members": 489,
- "exp": 67901396390,
- "ehp": 181227.6822,
- "ehb": 61192.67085,
+ "exp": 67918366396,
+ "ehp": 181272.62335,
+ "ehb": 61220.77593,
  "averageTotalLevel": 2114,
  "maxedCombat": 50,
  "maxedTotal": 17,
@@ -207,7 +207,7 @@
  "ehbGains": [
   {
    "name": "Sir Inerror",
-   "gained": 89.91582
+   "gained": 87.36028
   },
   {
    "name": "dironedcrab",
@@ -219,13 +219,13 @@
   },
   {
    "name": "RazeIsDumb",
-   "gained": 58.88716
+   "gained": 58.93506
   }
  ],
  "xpGains": [
   {
    "name": "Sir Inerror",
-   "gained": 31311375
+   "gained": 31137099
   },
   {
    "name": "Quirke",
@@ -233,7 +233,7 @@
   },
   {
    "name": "RazeIsDumb",
-   "gained": 24998226
+   "gained": 25573642
   },
   {
    "name": "Omni Kaiser",
