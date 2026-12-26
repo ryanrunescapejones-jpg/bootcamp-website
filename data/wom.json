@@ -1,24 +1,24 @@
 {
- "fetched": "2026-12-25T09:32:00+00:00",
+ "fetched": "2026-12-26T11:46:35+00:00",
  "members": 489,
- "exp": 67918366396,
- "ehp": 181272.62335,
- "ehb": 61220.77593,
- "averageTotalLevel": 2114,
- "maxedCombat": 50,
+ "exp": 68211842422,
+ "ehp": 181933.26999,
+ "ehb": 61663.35514,
+ "averageTotalLevel": 2115,
+ "maxedCombat": 51,
  "maxedTotal": 17,
  "bosses": {
   "abyssal_sire": 95,
-  "alchemical_hydra": 108,
+  "alchemical_hydra": 109,
   "amoxliatl": 26,
-  "araxxor": 123,
+  "araxxor": 124,
   "artio": 23,
   "barrows_chests": 115,
-  "brutus": 209,
+  "brutus": 210,
   "bryophyta": 4,
-  "callisto": 16,
+  "callisto": 17,
   "calvarion": 36,
-  "cerberus": 107,
+  "cerberus": 108,
   "chambers_of_xeric": 22,
   "chambers_of_xeric_challenge_mode": 3,
   "chaos_elemental": 10,
@@ -30,26 +30,26 @@
   "dagannoth_rex": 80,
   "dagannoth_supreme": 40,
   "deranged_archaeologist": 16,
-  "doom_of_mokhaiotl": 24,
-  "duke_sucellus": 139,
+  "doom_of_mokhaiotl": 25,
+  "duke_sucellus": 141,
   "general_graardor": 41,
   "giant_mole": 100,
-  "grotesque_guardians": 65,
+  "grotesque_guardians": 66,
   "hespori": 27,
   "kalphite_queen": 24,
   "king_black_dragon": 55,
-  "kraken": 335,
+  "kraken": 337,
   "kreearra": 10,
   "kril_tsutsaroth": 20,
-  "lunar_chests": 102,
+  "lunar_chests": 103,
   "mad_angel": 39,
-  "maggot_king": 46,
+  "maggot_king": 47,
   "mimic": 1,
   "nex": 28,
   "nightmare": 5,
-  "phosanis_nightmare": 11,
+  "phosanis_nightmare": 12,
   "obor": 4,
-  "phantom_muspah": 77,
+  "phantom_muspah": 78,
   "sarachnis": 87,
   "scorpia": 8,
   "scurrius": 96,
@@ -59,11 +59,11 @@
   "spindel": 27,
   "tempoross": 69,
   "the_gauntlet": 13,
-  "the_corrupted_gauntlet": 59,
+  "the_corrupted_gauntlet": 60,
   "the_fractured_archive": 11,
   "the_hueycoatl": 47,
   "the_leviathan": 62,
-  "the_royal_titans": 107,
+  "the_royal_titans": 108,
   "the_whisperer": 43,
   "theatre_of_blood": 14,
   "theatre_of_blood_hard_mode": 2,
@@ -72,10 +72,10 @@
   "tombs_of_amascut_expert": 32,
   "tzkal_zuk": 0,
   "tztok_jad": 3,
-  "vardorvis": 143,
+  "vardorvis": 146,
   "venenatis": 15,
   "vetion": 11,
-  "vorkath": 248,
+  "vorkath": 249,
   "wintertodt": 145,
   "yama": 92,
   "zalcano": 41,
@@ -206,90 +206,90 @@
  },
  "ehbGains": [
   {
-   "name": "Sir Inerror",
-   "gained": 87.36028
+   "name": "dironedcrab",
+   "gained": 91.1103
   },
   {
-   "name": "dironedcrab",
-   "gained": 70.75491
+   "name": "Sir Inerror",
+   "gained": 84.32218
   },
   {
    "name": "Omni Kaiser",
-   "gained": 62.90475
+   "gained": 75.28571
   },
   {
-   "name": "RazeIsDumb",
-   "gained": 58.93506
+   "name": "IronWantToDi",
+   "gained": 63.11464
   }
  ],
  "xpGains": [
   {
-   "name": "Sir Inerror",
-   "gained": 31137099
-  },
-  {
    "name": "Quirke",
-   "gained": 30818198
+   "gained": 39823624
   },
   {
-   "name": "RazeIsDumb",
-   "gained": 25573642
+   "name": "Sir Inerror",
+   "gained": 30726187
   },
   {
    "name": "Omni Kaiser",
-   "gained": 23573771
+   "gained": 28339378
+  },
+  {
+   "name": "sweetboyazra",
+   "gained": 26068504
   }
  ],
  "achievements": [
   {
-   "name": "rement",
-   "title": "200m Overall Exp.",
-   "date": "2026-12-23T22:27:54.668Z"
-  },
-  {
-   "name": "Zxguy5000",
-   "title": "Base 90 Stats",
-   "date": "2026-12-22T23:56:42.551Z"
-  },
-  {
-   "name": "Remi Rose",
-   "title": "99 Construction",
-   "date": "2026-12-22T14:11:58.811Z"
-  },
-  {
-   "name": "Dota4life",
-   "title": "500 Collections Logged",
-   "date": "2026-12-21T21:52:27.167Z"
-  },
-  {
-   "name": "Slowd",
-   "title": "100m Overall Exp.",
-   "date": "2026-12-21T17:28:23.711Z"
-  },
-  {
-   "name": "RazeIsDumb",
-   "title": "1k Alchemical Hydra kills",
-   "date": "2026-12-21T14:12:47.394Z"
-  },
-  {
-   "name": "Pooleu",
+   "name": "Strong Kid",
    "title": "500 Araxxor kills",
-   "date": "2026-12-20T23:57:05.119Z"
+   "date": "2026-12-26T10:32:30.455Z"
   },
   {
-   "name": "abyssx",
-   "title": "500 Kraken kills",
-   "date": "2026-12-20T16:30:48.480Z"
+   "name": "zSlayorz",
+   "title": "100 Chambers Of Xeric kills",
+   "date": "2026-12-26T09:44:26.427Z"
   },
   {
-   "name": "Sir Inerror",
-   "title": "100m Overall Exp.",
-   "date": "2026-12-20T16:17:05.229Z"
+   "name": "chesty96",
+   "title": "100 The Fractured Archive kills",
+   "date": "2026-12-26T01:42:39.032Z"
   },
   {
-   "name": "Pellenelle",
-   "title": "1k Clue Scrolls (All)",
-   "date": "2026-12-20T10:56:06.263Z"
+   "name": "kiebievc",
+   "title": "500 Collections Logged",
+   "date": "2026-12-25T23:06:15.947Z"
+  },
+  {
+   "name": "GoulashCat",
+   "title": "200 The Corrupted Gauntlet kills",
+   "date": "2026-12-25T23:05:55.309Z"
+  },
+  {
+   "name": "IronWantToDi",
+   "title": "1k Vardorvis kills",
+   "date": "2026-12-25T23:05:36.447Z"
+  },
+  {
+   "name": "PVM Drow",
+   "title": "100 Chambers Of Xeric kills",
+   "date": "2026-12-25T23:05:31.895Z"
+  },
+  {
+   "name": "Raaaaasta",
+   "title": "200m Overall Exp.",
+   "date": "2026-12-25T23:05:20.081Z"
+  },
+  {
+   "name": "Raaaaasta",
+   "title": "500 Alchemical Hydra kills",
+   "date": "2026-12-25T23:05:20.081Z"
+  },
+  {
+   "name": "janAlekantua",
+   "title": "1k Kraken kills",
+   "date": "2026-12-25T23:05:15.214Z"
   }
  ]
 }
