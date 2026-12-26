@@ -1,0 +1,20 @@
+name: Read the Discord event text (temporary)
+on:
+  push:
+    branches: [claude/read-events-temp]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          DISCORD_BOT_TOKEN: ${{ secrets.BOT }}
+        run: |
+          cd src && python3 - <<'P'
+          import os,json,discord_events as d
+          t=os.environ['DISCORD_BOT_TOKEN'].strip();g=d.get('/invites/'+d.INVITE)['guild']['id']
+          for e in d.get(f'/guilds/{g}/scheduled-events',t):
+              print('EVENT '+json.dumps({k:e.get(k) for k in('id','name','description','entity_metadata','scheduled_start_time','scheduled_end_time','status','recurrence_rule')}))
+          P
