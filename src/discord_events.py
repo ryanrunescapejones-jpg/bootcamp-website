@@ -12,13 +12,12 @@ def get(path,token=None):
     if token:headers['Authorization']='Bot '+token
     with urllib.request.urlopen(urllib.request.Request(API+path,headers=headers),timeout=30) as r:return json.load(r)
 
-def plain(s,limit=220):
-    """Discord text without its markup, mentions and custom emoji, cut at a word."""
+def plain(s):
+    """Discord text without its markup, mentions and custom emoji. Lines and list dashes stay."""
     s=re.sub(r'<a?:\w+:\d+>|<[@#][!&]?\d+>|<t:\d+(:\w)?>','',s or '')
-    s=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',s);s=re.sub(r'(?m)^(#{1,3}|-#|>+|[-*])\s+','',s);s=re.sub(r'\*+|~~|\|\||`+|__','',s)
-    lines=[' '.join(l.split()) for l in s.splitlines() if l.strip()]
-    s=' '.join(l if l[-1] in '.,:;!?' or l is lines[-1] else l+'.' for l in lines)
-    return s if len(s)<=limit else s[:limit].rsplit(' ',1)[0].rstrip('.,;:!')+'…'
+    s=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',s);s=re.sub(r'(?m)^[ \t]*(#{1,3}|-#|>+)[ \t]+','',s);s=re.sub(r'(?m)^([ \t]*)[*•][ \t]+',r'\1- ',s)
+    s=re.sub(r'\*+|~~|\|\||`+|__','',s)
+    return re.sub(r'\n{3,}','\n\n','\n'.join(' '.join(l.split()) for l in s.splitlines())).strip()
 
 def repeats(rule):
     if not rule:return None
@@ -44,16 +43,12 @@ def collect(token,now):
     me=get('/users/@me',token)['id'];roles=len(get(f'/guilds/{guild}/members/{me}',token)['roles'])
     found=[e for e in get(f'/guilds/{guild}/scheduled-events',token) if e['status'] in(1,2)]
     if not found:print(f'Discord shows no upcoming events. The bot has {roles} roles, its own included. Without the verified role it misses events in member channels.')
-    names={}
-    if any(e.get('channel_id') for e in found):
-        try:names={c['id']:c['name'] for c in get(f'/guilds/{guild}/channels',token)}
-        except OSError as x:print('Could not read channel names:',x)
     out=[]
     for e in found:
         a,b=upcoming(e,now)
-        out.append({'id':e['id'],'guild':guild,'title':plain(e['name'],100),'text':plain(e.get('description')),
+        out.append({'id':e['id'],'guild':guild,'title':plain(e['name']),'description':plain(e.get('description')),
             'start':a.isoformat(),'end':b.isoformat() if b else None,'live':e['status']==2,'repeats':repeats(e.get('recurrence_rule')),
-            'place':plain((e.get('entity_metadata') or {}).get('location') or (names.get(e.get('channel_id')) and f"{names[e['channel_id']]} voice channel"),80)})
+            'location':plain((e.get('entity_metadata') or {}).get('location'))})
     return sorted(out,key=lambda e:e['start'])
 
 def main():

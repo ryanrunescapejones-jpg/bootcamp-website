@@ -3,33 +3,33 @@
   "id": "1584848355467464786",
   "guild": "1334968604449439757",
   "title": "Birthday Drop Party and Mass Nex event",
-  "text": "Hosting on behalf of Sweetboyazra. Date and time: Discord will automatically adjusted to your local timezone. World: 500. Location: Clan hall (by the GE) then Nex's lair. Requirements: Have created The Frozen Key to…",
+  "description": "Hosting on behalf of Sweetboyazra\n\nDate and time: Discord will automatically adjusted to your local timezone\n\nWorld: 500\n\nLocation: Clan hall (by the GE) then Nex's lair\n\nRequirements: Have created The Frozen Key to access Nex's lair and ecumenical keys for quicker access to her lair.",
   "start": "2026-12-27T00:00:00+00:00",
   "end": null,
   "live": false,
   "repeats": null,
-  "place": "Event voice channel"
+  "location": ""
  },
  {
   "id": "1558871977148551249",
   "guild": "1334968604449439757",
   "title": "ToA Learner Raid (every other week)",
-  "text": "⚔️ Hosted by PvM Drow. Looking to learn Tombs of Amascut (ToA) for the first time, or build your confidence with the mechanics? Join us for some chill learner-friendly raids! 📜 What to Expect. Raids will be scaled to…",
+  "description": "⚔️ Hosted by PvM Drow\nLooking to learn Tombs of Amascut (ToA) for the first time, or build your confidence with the mechanics?\n\nJoin us for some chill learner-friendly raids!\n\n📜 What to Expect\nRaids will be scaled to the least confident player in the group.\nBe prepared to run 0 invocation raids if needed!\nEach room will be thoroughly explained - don't expect a fast clear.\nExpect constructive feedback! We're here to help you improve, so be open to advice and tips throughout the raid.\nNo pressure to be perfect - mistakes are part of learning!\nQuestions are encouraged. Don't be afraid to ask.\n\n📚 Preparation\nPlease familiarise yourself with the 10boot ToA Guide before attending. It covers recommended gear setups and an overview of the raid mechanics.\n\n🔗 Guide: https://www.youtube.com/watch?v=s-4y_0rO6r4\n\n💰 Loot Rules\nPurple drops are split between all.\nIronmen are free-for-all unless otherwise agreed.\n\nCome get involved - please only mark \"interested\" if you can definitely attend.",
   "start": "2026-12-27T19:00:00+00:00",
   "end": null,
   "live": false,
   "repeats": "Every 2 weeks",
-  "place": "Event voice channel"
+  "location": ""
  },
  {
   "id": "1570499468602638478",
   "guild": "1334968604449439757",
   "title": "CoX Learner Event (every other week)",
-  "text": "Hosted by PvM Drow. Looking to learn Chambers of Xeric (CoX) for the first time, or build your confidence with the mechanics? Join us for some chill learner-friendly raids! What to Expect. Don't be afraid of the raid…",
+  "description": "Hosted by PvM Drow\nLooking to learn Chambers of Xeric (CoX) for the first time, or build your confidence with the mechanics?\n\nJoin us for some chill learner-friendly raids!\n\nWhat to Expect\nDon't be afraid of the raid, if you have basic PVM experience such as Scurrius you will be fine - the raid is easy until the final boss so don't sweat it, come prepared to have fun!\nEach room will be thoroughly explained - don't expect a fast clear.\nExpect constructive feedback! We're here to help you improve, so be open to advice and tips throughout the raid.\nNo pressure to be perfect - mistakes are part of learning!\nQuestions are encouraged. Don't be afraid to ask.",
   "start": "2027-01-03T19:00:00+00:00",
   "end": null,
   "live": false,
   "repeats": "Every 2 weeks",
-  "place": "Event voice channel"
+  "location": ""
  }
 ]

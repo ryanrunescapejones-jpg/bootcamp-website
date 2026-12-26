@@ -50,9 +50,15 @@ h1{font-size:80px;color:var(--yellow);text-shadow:4px 4px 0 var(--ink);max-width
 .n{color:var(--yellow)}.s{color:var(--cyan)}.i{color:var(--item)}
 section,.stats{margin-top:44px}
 .crew{flex:none;width:360px;margin:0}.crew .body{padding:18px 14px 14px;text-align:center}.crew dl{display:grid;gap:18px}.crew dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}.crew dt{color:var(--orange)}.crew dd{font-size:64px;color:var(--yellow)}.crew .btn{width:100%;justify-content:center;margin-top:20px}
+/* what's on */
+.strip{margin:0;background:#3a3329;border-bottom:4px solid var(--ink);box-shadow:inset 0 2px 0 #5d5241}.strip[hidden]{display:none}.strip .in{display:flex;align-items:center;gap:8px}
+.run{flex:1;display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.run::-webkit-scrollbar{display:none}
+.run ul{flex:none;min-width:100%;display:flex;justify-content:space-around}.run li{flex:none;display:flex;align-items:center;padding-right:28px}.run li::before{content:"";width:8px;height:8px;margin-right:28px;background:var(--orange);box-shadow:2px 2px 0 var(--ink)}
+.run a{display:block;padding:8px 0 12px;white-space:nowrap;text-decoration:none;color:var(--white)}.run a span{color:var(--yellow)}.run a .on{color:var(--green)}.run a:hover{text-decoration:underline}.run a:focus-visible{outline-offset:-4px}
+.hold{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;cursor:pointer;background:none;border:0}.hold i{width:14px;height:16px;border:solid var(--orange);border-width:0 5px}.hold:hover i{border-color:var(--white)}.hold.off i{width:0;height:0;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--orange)}.hold:focus-visible{outline:2px solid var(--yellow);outline-offset:-4px}
 /* about us */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.about p+p{margin-top:14px}.about .lede{font-size:20px;line-height:1.5;color:#fff}
-.about h3{margin-bottom:10px}.about li{position:relative;padding-left:24px}.about li+li{margin-top:8px}.about li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
+.about h3{margin:24px 0 10px}.about li{position:relative;padding-left:24px}.about li+li{margin-top:8px}.about li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
 .photo{display:block;width:100%;height:auto;border:2px solid var(--ink);outline:2px solid #6b5f4b;outline-offset:-4px}.gal .photo{image-rendering:auto}
 .gal{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}.gal figure{margin:0;flex:var(--r) 1 calc(var(--r)*140px)}.gal figcaption{padding-top:8px;font-size:15px;color:#d5c9ae}.gal a:hover .photo{outline-color:var(--yellow)}
 /* stats */
@@ -65,7 +71,8 @@ section,.stats{margin-top:44px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
 .ev{display:grid;gap:14px}.ev li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
 .gather{display:grid;gap:8px}.gather li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:12px 16px}
-.gather .day{text-align:center;color:var(--orange)}.gather .day b{display:block;font-weight:400;font-size:48px;color:var(--yellow);margin:2px 0 4px}.gather .when{text-align:right}.gather p{overflow-wrap:anywhere}.gather .link{padding:10px 0 4px}
+.gather .day{text-align:center;color:var(--orange)}.gather .day b{display:block;font-weight:400;font-size:48px;color:var(--yellow);margin:2px 0 4px}.gather .when{text-align:right}.gather p{overflow-wrap:anywhere}.gather h3{margin-bottom:4px}.gather li:target,.ev li:target{outline:2px solid var(--yellow)}
+.more{margin-top:6px}.more summary{display:inline-block;padding:6px 0;cursor:pointer;color:var(--orange);text-decoration:underline;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary:hover{color:var(--white)}.more summary:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}.more p{white-space:pre-line;padding:4px 0 6px}.gather .link{padding:10px 0 4px}
 .ev li>img{justify-self:center}
 .rows li{display:flex;align-items:center;gap:12px;padding:8px 10px;min-height:42px}.rows li:nth-child(odd){background:#3a3329}
 .rows li>:last-child{margin-left:auto;text-align:right;flex:none}.rows .nm{color:var(--orange);flex:1}
@@ -80,50 +87,57 @@ section,.stats{margin-top:44px}
 /* ranks */
 .ranks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.ranks .guess{margin-bottom:16px}
 /* join */
-.join .in{max-width:900px}.join h2{font-family:"RS Quill",serif;color:var(--jred);text-align:center;font-size:64px;padding:14px 0 6px}.join ol{padding:12px clamp(4px,4vw,44px) 24px;display:grid;gap:24px}
-.join h3{color:var(--jblue);margin-bottom:4px}.join p{font-size:18px}
+.join h2{font-family:"RS Quill",serif;color:var(--jred);text-align:center;font-size:64px;padding:14px 0 6px}.join p{font-size:18px}.join .first{text-align:center;max-width:36em;margin:6px auto 0;padding:0 12px;text-wrap:balance}
+.ways{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);padding:28px clamp(4px,3vw,36px) 24px}.ways ol{display:grid;gap:22px;margin-top:18px}
+.ways h3{color:var(--jred);font-size:48px;padding-bottom:10px;border-bottom:2px solid #8d7b55}.ways h3+p{margin-top:14px}h4{margin:0 0 4px;font:400 32px/1 "RS Bold",sans-serif;color:var(--jblue)}
+.up{margin-bottom:20px}
 footer{margin-top:52px;background:#0c0b09;padding:26px 0 40px;font-size:15px;color:#b9ae95}footer p+p{margin-top:8px}
 @media(min-width:1921px){.hero{background-size:2560px 1000px;background-position:50% calc(100% + 200px);min-height:620px}}
 @media(max-width:1100px){.hero{background-position-x:calc(50% + 260px)}}
-@media(max-width:900px){.two,.ranks,.help,.about{grid-template-columns:minmax(0,1fr)}.stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.two,.ranks,.help,.about,.ways{grid-template-columns:minmax(0,1fr)}.stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){.burger{display:block}.bar nav{display:none;position:absolute;left:0;right:0;top:100%;background:#5d5447;border:2px solid var(--ink);border-width:2px 0;box-shadow:inset 0 2px 0 #857658,0 8px 0 rgba(0,0,0,.35);max-height:calc(100vh - 62px);overflow:auto}.bar.open nav{display:block}.bar ul{flex-direction:column;height:auto;padding:4px 0}.bar li a{flex:1;min-height:50px;padding:0 20px;font-size:32px}.bar li+li{border-top:2px solid #4a4237}.bar li a:hover,.bar li a:focus-visible{background:#756a5a}.bar li a::after{display:none}.bar li a[aria-current]{background:#3a3329}}
 @media(max-width:700px){.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.gal figure:first-child{grid-column:1/-1}.gal figure:not(:first-child) .photo{aspect-ratio:5/3;object-fit:cover}.about .lede{font-size:18px}.rs,h3,.menu h2{font-size:24px}h1{font-size:48px;line-height:1;text-shadow:3px 3px 0 var(--ink)}h2{font-size:32px}.bar b{font-size:32px}
 .hero{background:url(@@SCENE@@) 56% calc(100% + 55px)/960px 375px no-repeat,linear-gradient(#1d1420 calc(100% - 100px),#624220 0)}.hero .in{flex-direction:column;align-items:stretch;padding:24px 0 125px;gap:20px}.crew{width:auto}.crew dl{grid-template-columns:1fr 1fr;gap:8px}.crew dl:not(:has(div+div)){grid-template-columns:1fr}.crew dd{font-size:48px}
 .gather li{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 12px;padding:12px 8px;align-items:start}.gather .day{grid-row:1/span 2}.gather .day b{font-size:32px}.gather .when{grid-column:2;text-align:left}.stats dl{gap:8px}.cell{padding:12px 8px}.cell dd{font-size:32px}.cell dt{font-size:24px}.stats .cell div{flex-direction:column;align-items:flex-start;gap:8px}
-.body{padding:14px 6px 8px}.join h2{font-size:32px}.help li{grid-template-columns:64px minmax(0,1fr);gap:12px}}
+.body{padding:14px 6px 8px}.join h2{font-size:32px}.ways h3{font-size:32px}h4{font-size:24px}.help li{grid-template-columns:64px minmax(0,1fr);gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header class="bar" id="top"><div class="in"><a href="#top">@@LOGO@@<b class="rs">Bootcamp</b></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul><li><a class="rs" href="#about-us">About Us</a></li><li><a class="rs" href="#events">Events</a></li><li><a class="rs" href="#members">Members</a></li><li><a class="rs" href="#ranks">Ranks</a></li><li><a class="rs" href="#join">Join</a></li><li class="back"><a class="rs" href="https://10boot.com/">Back to 10Boot</a></li></ul></nav></div></header>
+<header class="bar" id="top"><div class="in"><a href="#top">@@LOGO@@<b class="rs">Bootcamp</b></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Main"><ul><li><a class="rs" href="#join">Join</a></li><li><a class="rs" href="#about-us">About Us</a></li><li><a class="rs" href="#events">Events</a></li><li><a class="rs" href="#members">Members</a></li><li><a class="rs" href="#ranks">Ranks</a></li><li class="back"><a class="rs" href="https://10boot.com/">Back to 10Boot</a></li></ul></nav></div></header>
 <div class="hero"><div class="in"><div class="pitch"><h1>Learn to PvM with Bootcamp</h1><p>A friendly Old School RuneScape clan for everyone from complete beginners to grandmasters. Come and learn a boss, or help someone else learn theirs.</p>
+<p>You don't have to join the clan to get involved with everything the community does. Just join the Discord.</p>
 <nav class="menu" aria-label="Quick links"><h2>Choose Option</h2><a class="rs" href="https://discord.com/invite/3hx3jBcs7Z">Join <span class="n">Bootcamp Discord</span></a><a class="rs" href="#events">View <span class="s">Upcoming events</span></a><a class="rs" href="#ranks">Examine <span class="i">Clan ranks</span></a></nav></div>
 <section class="panel crew" aria-labelledby="crew"><h2 class="title" id="crew">Our community</h2><div class="body"><dl>@@COUNTS@@</dl><a class="btn rs" href="https://discord.com/invite/3hx3jBcs7Z">Join our Discord</a></div></section></div></div>
+<section class="strip" id="whats-on" aria-label="What's On" hidden><div class="in"><div class="run" id="run"></div><button class="hold" id="hold" type="button" aria-label="Pause"><i></i></button></div></section>
 <main><div class="in">
 <section class="panel" id="help"><h2 class="title">What you'll find here</h2><div class="body"><ul class="help">
 <li class="cell">@@I1@@<div style="display:block"><h3>Free 1-on-1 help</h3><p>Open a Get Help ticket on Discord and someone will teach you the PvM you're stuck on.</p></div></li>
 <li class="cell">@@I2@@<div style="display:block"><h3>Beginner raids and bosses</h3><p>Volunteer Teachers guide you through events without carrying you, and every question is welcome.</p></div></li>
 <li class="cell">@@I3@@<div style="display:block"><h3>Clear loot rules</h3><p>Our Discord guidelines cover splits, free-for-all and Ironman splitting, so everyone knows before the trip starts.</p></div></li>
 <li class="cell">@@I4@@<div style="display:block"><h3>Company while you play</h3><p>Hop into a voice channel, share a drop, or watch members stream.</p></div></li></ul></div></section>
+<section class="join scroll-panel" id="join"><h2>Joining Bootcamp</h2><p class="first">You don't have to join the clan to get involved with everything the community does. Just join the Discord.</p><div class="ways">
+<div><h3>Join the Discord</h3><ol>
+<li><h4>1. Join the Discord</h4><p>Verify when you arrive to open up all the channels.</p><a class="btn rs" href="https://discord.com/invite/3hx3jBcs7Z">Join Discord</a></li>
+<li><h4>2. Introduce yourself</h4><p>Tell us your OSRS story and what you want to learn. Then set your roles to hear about raids and events.</p></li>
+<li><h4>3. Get stuck in</h4><p>Come to an event, or open a Get Help ticket for 1-on-1 teaching. Every experience level is welcome.</p></li>
+</ol></div>
+<div><h3>Join the clan</h3><p>There are no requirements to join the clan.</p><ol start="4">
+<li><h4>4. Visit as a guest</h4><p>We open clan applications every month. In the meantime, you can join the "Bootcamp" clan chat as a guest. Get to know people there and in the Discord before deciding if the community is for you!</p></li>
+<li><h4>5. Apply and meet us in game</h4><p>When applications open, raise a clan application, then meet us in game. Our home world is 500.</p></li>
+</ol></div></div></section>
 <section class="panel" id="about-us"><h2 class="title">About Us</h2><div class="body"><div class="about">
 <div><p class="lede">Looking to get into group PvM without the elitism, toxicity, or intimidation? You’ve found the right place. The Bootcamp is all about helping players of all skill levels experience the real fun of Old School RuneScape bossing: learning together, and having a good time while doing it.</p>
-<p>We’re a community built for anyone that wants to get stuck in. Whether you’re new to PvM or just want a friendly crew to tackle bosses with, The Bootcamp is designed to be accessible, supportive, and fun. No gatekeeping, no judgment, just a place to grow your OSRS skills at your own pace.</p></div>
+<h3>Our philosophy</h3><ul><li>Be kind, willing to learn, and willing to help others!</li><li>Respect everyone’s journey. Some achievements are small, some are huge, but they all matter.</li><li>Watch guides or prep before events so we can make the most of our time together.</li><li>Above all: have fun!</li></ul></div>
 <div><img class="photo" src="photos/welcome.webp" width="601" height="338" alt="Welcome to The Bootcamp"></div>
-<div><h3>Our philosophy</h3><ul><li>Be kind, willing to learn, and willing to help others!</li><li>Respect everyone’s journey. Some achievements are small, some are huge, but they all matter.</li><li>Watch guides or prep before events so we can make the most of our time together.</li><li>Above all: have fun!</li></ul></div>
-<div><h3>Why join?</h3><ul><li>Learn PvM in a safe, friendly environment, with players who actually want to help you improve.</li><li>Take part in events, raids, and community challenges with zero elitism.</li><li>Celebrate every milestone, whether you’re after your first Fire Cape or learning to solo Theatre of Blood.</li><li>Connect with people who genuinely enjoy Old School RuneScape, from casual gamers to endgame grandmasters.</li></ul></div></div>
+</div>
 <div class="gal">@@PHOTOS@@</div></div></section>
-<div class="stats panel"><h2 class="title">Clan stats</h2><div class="body"><dl>@@STATS@@</dl></div></div>
 <section id="events" class="panel"><h2 class="title">Upcoming events</h2><div class="body"><ul class="gather" id="gather"></ul></div></section>
 <section id="competitions" class="two"><div class="panel"><h2 class="title">Upcoming competitions</h2><div class="body"><ul class="ev" id="ev"></ul></div></div>
 <div class="panel"><h2 class="title">Last boss week</h2><div class="body">@@LASTBOSS@@</div></div></section>
+<div class="stats panel"><h2 class="title">Clan stats</h2><div class="body"><dl>@@STATS@@</dl></div></div>
 <section id="members" class="two"><div class="scroll-panel chat"><h2 class="title" style="color:var(--jred);border-color:#8d7b55;box-shadow:none">Recent achievements</h2><div class="body"><ul>@@ACH@@</ul><a class="link rs" href="https://wiseoldman.net/groups/14142/achievements">See all achievements</a></div></div>
 <div class="panel"><h2 class="title">Top gains this month</h2><div class="body"><p>Past month to @@DATE@@.</p><h3 class="sub">Most bossing (EHB)</h3><ul class="rows">@@EHB@@</ul><h3 class="sub">Most experience</h3><ul class="rows">@@XP@@</ul></div></div></section>
-<section id="ranks" class="panel"><h2 class="title">Clan ranks</h2><div class="body"><div class="ranks">@@RANKS@@</div></div></section>
+<section id="ranks" class="panel"><h2 class="title">Clan ranks</h2><div class="body"><p class="up">Participate in events and get involved with the community to rank up.</p><div class="ranks">@@RANKS@@</div></div></section>
 </div>
-<section class="join" id="join"><div class="in"><div class="scroll-panel"><h2>Joining Bootcamp</h2><ol>
-<li><h3>1. Join the Discord</h3><p>Verify when you arrive to open up all the channels.</p><a class="btn rs" href="https://discord.com/invite/3hx3jBcs7Z">Join Discord</a></li>
-<li><h3>2. Introduce yourself</h3><p>Tell us your OSRS story and what you want to learn. Then set your roles to hear about raids and events.</p></li>
-<li><h3>3. Get stuck in</h3><p>Come to an event, or open a Get Help ticket for 1-on-1 teaching. Every experience level is welcome.</p></li>
-<li><h3>4. Visit as a guest</h3><p>We open clan applications every month. In the meantime, you can join the "Bootcamp" clan chat as a guest. Get to know people there and in the Discord before deciding if the community is for you!</p></li>
-<li><h3>5. Apply and meet us in game</h3><p>When applications open, raise a clan application, then meet us in game. Our home world is 500.</p></li></ol></div></div></section>
 <section class="in"><div class="panel"><h2 class="title">Watch 10Boot</h2><div class="body"><p style="text-align:center">Boss guides, tips and live streams from the clan's owner.</p><div class="social"><a class="link rs" href="https://www.youtube.com/@10boot">YouTube</a><a class="link rs" href="https://www.twitch.tv/10boottv">Twitch</a><a class="link rs" href="https://x.com/10BootOSRS">X</a><a class="link rs" href="https://www.tiktok.com/@10bootosrs">TikTok</a><a class="link rs" href="https://www.facebook.com/profile.php?id=61589305412547">Facebook</a></div></div></div></section>
 </main>
 <footer><div class="in"><p>Bootcamp is listed as 10Boot Bootcamp on <a href="https://wiseoldman.net/groups/14142">Wise Old Man</a>, which supplies all the figures here.</p><p>This is a fan-made site. Old School RuneScape and its item and rank icons belong to Jagex, which does not run or endorse this site. Icons come from the OSRS Wiki through <a href="https://github.com/Dava96/osrs-icons">osrs-icons</a> (CC BY-NC-SA 3.0). Fonts are built from <a href="https://github.com/RuneStar/fonts">RuneStar fonts</a> (CC0). Colours follow the <a href="https://skelspanels.com/osrs/styleguide/">SkelsPanels OSRS Style Guide</a>.</p></div></footer>
@@ -133,9 +147,32 @@ document.addEventListener('click',e=>menu(burger.contains(e.target)&&!bar.classL
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('open')){menu(false);burger.focus()}});
 const now=Date.now(),f=(d,o)=>new Intl.DateTimeFormat('en-GB',o).format(d),w={weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'};
 const E=@@GATHER@@,H=36e5,soon=(a,h=Math.ceil((a-now)/H))=>h<48?`Starts in ${h} hour${h>1?'s':''}`:`Starts in ${Math.round(h/24)} days`;
-document.getElementById('gather').innerHTML=(E||[]).map(([t,x,p,r,a,b,live,u])=>{a=new Date(a);b=b?new Date(b):new Date(+a+2*H);return{t,x,p,r,a,b,u,on:live||now>=a&&now<b}}).filter(e=>e.on||e.a>now).slice(0,6).map(({t,x,p,r,a,b,u,on})=>
-`<li class="cell"><span class="day rs">${f(a,{weekday:'short'})}<b class="rs">${a.getDate()}</b>${f(a,{month:'short'})}</span><span><h3>${t}</h3>${x?`<p>${x}</p>`:''}${p||r?`<p class="note" style="margin-top:4px">${[p,r].filter(Boolean).join('. ')}</p>`:''}</span><span class="when"><span class="rs" style="color:${on?'#0dc10d':'#ffff00'}">${on?'On now':soon(a)}</span><p>${f(a,{hour:'2-digit',minute:'2-digit'})}, your time</p><a class="link rs" href="${u}">View in Discord</a></span></li>`).join('')
-||`<li class="cell" style="display:block"><h3>${E?'No events booked right now':'See what\'s coming up'}</h3><p>${E?'New events are':'Our group events are'} announced in our Discord.</p><a class="link rs" href="https://discord.com/invite/3hx3jBcs7Z">Join our Discord</a></li>`;
-document.getElementById('ev').innerHTML=@@EVENTS@@.map(([t,k,id,a,b,im])=>{a=new Date(a);b=new Date(b);const [s,c]=now>b?['Finished','#9f9f9f']:now>=a?['On now','#0dc10d']:[soon(a),'#ffff00'];
-return `<li class="cell">${im}<div style="display:block"><h3>${t}</h3><p>${k}</p><p>${f(a,w)} to ${f(b,w)}, your time</p><p class="rs" style="color:${c};margin-top:8px">${s}</p><a class="link rs" href="https://wiseoldman.net/competitions/${id}">Competition page</a></div></li>`}).join('')||'<li class="cell"><div style="display:block;grid-column:1/-1"><h3>No competitions booked yet</h3><p>New ones are announced in our Discord.</p></div></li>';
+const $=id=>document.getElementById(id),go='<a class="link rs" href="https://discord.com/invite/3hx3jBcs7Z">Join our Discord</a>';
+const events=(E||[]).map(e=>{const a=new Date(e.start),b=e.end?new Date(e.end):new Date(+a+2*H);return{...e,a,on:e.live||now>=a&&now<b}}).filter(e=>e.on||e.a>now).slice(0,6);
+const contests=@@EVENTS@@.map(e=>{const a=new Date(e.start),b=new Date(e.end);return{...e,a,b,over:now>=b,on:now>=a&&now<b}});
+$('gather').innerHTML=events.map(e=>
+`<li class="cell" id="${e.anchor}"><span class="day rs">${f(e.a,{weekday:'short'})}<b class="rs">${e.a.getDate()}</b>${f(e.a,{month:'short'})}</span><div style="display:block"><h3>${e.title}</h3>${e.facts.map(x=>`<p>${x}</p>`).join('')}${e.opening?`<p>${e.opening}</p>`:''}${e.repeats?`<p class="note" style="margin-top:4px">${e.repeats}</p>`:''}${e.details?`<details class="more"><summary class="rs">Details</summary><p>${e.details}</p></details>`:''}</div><span class="when"><span class="rs" style="color:${e.on?'#0dc10d':'#ffff00'}">${e.on?'On now':soon(e.a)}</span><p>${f(e.a,{hour:'2-digit',minute:'2-digit'})}, your time</p><a class="link rs" href="${e.url}">View in Discord</a></span></li>`).join('')
+||`<li class="cell" style="display:block"><h3>${E?'No events booked right now':'See what\'s coming up'}</h3><p>${E?'New events are':'Our group events are'} announced in our Discord.</p>${go}</li>`;
+$('ev').innerHTML=contests.map(e=>{const [s,c]=e.over?['Finished','#9f9f9f']:e.on?['On now','#0dc10d']:[soon(e.a),'#ffff00'];
+return `<li class="cell" id="${e.anchor}">${e.icon}<div style="display:block"><h3>${e.title}</h3><p>${e.kind}</p><p>${f(e.a,w)} to ${f(e.b,w)}, your time</p><p class="rs" style="color:${c};margin-top:8px">${s}</p><a class="link rs" href="${e.url}">Competition page</a></div></li>`}).join('')||'<li class="cell"><div style="display:block;grid-column:1/-1"><h3>No competitions booked yet</h3><p>New ones are announced in our Discord.</p></div></li>';
+// The cards are made here, so a link straight to one has to be followed again.
+if(location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+// What's On: a list that scrolls itself. It stays a normal scrolling list, so swiping and tabbing work too.
+const heads=[...events,...contests.filter(e=>!e.over)].sort((x,y)=>y.on-x.on||x.a-y.a);
+if(heads.length){
+const run=$('run'),hold=$('hold'),still=matchMedia('(prefers-reduced-motion:reduce)'),list=document.createElement('ul');
+list.innerHTML=heads.map(e=>`<li><a class="rs" href="#${e.anchor}">${e.headline}: <span${e.on?' class="on"':''}>${e.on?'on now':f(e.a,w)}</span></a></li>`).join('');
+run.append(list);$('whats-on').hidden=false;
+let off=false,over=false,touch=false,pos=0,last=0;
+const setup=()=>{while(run.children.length>1)run.lastChild.remove();hold.hidden=still.matches;run.scrollLeft=pos=0;
+if(!still.matches){const copy=list.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.inert=true;copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);run.append(copy)}};
+const step=t=>{const dt=Math.min(t-last,100);last=t;
+if(!still.matches){if(off||over||touch||run.querySelector(':focus-visible'))pos=run.scrollLeft;
+else{pos+=dt*.04;const one=list.offsetWidth;if(pos>=one)pos-=one;run.scrollLeft=pos}}
+requestAnimationFrame(step)};
+run.addEventListener('focusin',e=>{if(e.target.matches('a:focus-visible'))run.scrollLeft+=e.target.getBoundingClientRect().left-run.getBoundingClientRect().left-8});
+run.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});run.addEventListener('pointerleave',()=>over=false);
+let wait;run.addEventListener('touchstart',()=>{clearTimeout(wait);touch=true},{passive:true});for(const n of['touchend','touchcancel'])run.addEventListener(n,()=>{wait=setTimeout(()=>touch=false,1500)});
+hold.addEventListener('click',()=>{off=!off;hold.classList.toggle('off',off);hold.setAttribute('aria-label',off?'Play':'Pause')});
+still.addEventListener('change',setup);setup();requestAnimationFrame(step)}
 }</script></body></html>

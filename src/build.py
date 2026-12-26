@@ -1,10 +1,10 @@
 """Builds the public site into ../site from template.html, icons.json, scene.png and the fonts in this folder,
 with the clan figures that fetch.py saved in ../data/wom.json.
 Run from any folder: python3 src/build.py (needs Pillow)."""
-import json,base64,io,random,struct,os,shutil,html
+import json,base64,io,random,re,struct,os,shutil,html
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
-import wom
+import wom,event_text
 E=json.load(open('../data/events.json')) if os.path.exists('../data/events.json') else None
 D=json.load(open('../data/wom.json'));esc=html.escape
 ic=json.load(open('icons.json'));random.seed(14142)
@@ -47,10 +47,24 @@ def photo(n,c):
 counts=[(D.get('discordMembers'),'Discord members'),(D['members'],'Clan members')]
 R(COUNTS=''.join(f'<div><dt class="rs">{l}</dt><dd class="rs">{n:,}</dd></div>' for n,l in counts if n))
 R(PHOTOS=''.join(photo(*x) for x in PHOTOS))
+# What the page's script needs to draw the event and competition cards and the What's On strip, already escaped.
+script=lambda x:json.dumps(x).replace('</','<\\/')
+def discord_event(e):
+    facts,opening,details=event_text.read(e.get('description',e.get('text','')))
+    # Events held outside Discord's voice channels have a location field of their own.
+    if e.get('location') and not any(x.startswith('Location:') for x in facts):
+        facts.append('Location: '+e['location'])
+    short=re.sub(r'\s*\(every [^)]*\)$','',e['title'],flags=re.I)
+    return dict(anchor='event-'+e['id'],title=esc(e['title']),headline=esc(short),facts=[esc(x) for x in facts],opening=esc(opening),details=esc(details),
+        repeats=e['repeats'],start=e['start'],end=e['end'],live=e['live'],url=f"https://discord.com/events/{e['guild']}/{e['id']}")
+def contest(e):
+    title,kind=wom.event(e)
+    return dict(anchor=f"competition-{e['id']}",title=esc(title),kind=esc(kind),headline=esc(f'{title} {kind}' if kind.endswith('of the Week') else title),
+        start=e['start'],end=e['end'],icon=img(wom.icon(e['metric'],e['kind'],ic),2),url=f"https://wiseoldman.net/competitions/{e['id']}")
 L=D['lastBoss'];none='<li><span class="nm rs">Nothing yet this month</span></li>'
 R(LASTBOSS=f'''<div class="ev" style="margin-bottom:14px"><li style="list-style:none">{img(wom.icon(L['metric'],'boss',ic),2)}<div><h3>{esc(wom.name(L['metric']))}</h3><p>{wom.span(L['start'],L['end'])}. The clan logged {L['total']:,} kills.</p></div></li></div><ul class="rows">{''.join(row(p['name'],f"{p['gained']:,} kills") for p in L['top'])}</ul><a class="link rs" href="https://wiseoldman.net/competitions/{L['id']}">See the full results</a>''' if L else '<p>The first boss week results will show here.</p>',
-GATHER=json.dumps(E and [[esc(e['title']),esc(e['text']),esc(e['place']),e['repeats'],e['start'],e['end'],e['live'],f"https://discord.com/events/{e['guild']}/{e['id']}"] for e in E]).replace('</','<\\/'),
-EVENTS=json.dumps([[*map(esc,wom.event(e)),e['id'],e['start'],e['end'],img(wom.icon(e['metric'],e['kind'],ic),2)] for e in D['events'][:4]]).replace('</','<\\/'),
+GATHER=script(E and [discord_event(e) for e in E]),
+EVENTS=script([contest(e) for e in D['events'][:4]]),
 EHB=''.join(row(p['name'],f"{p['gained']:,.1f} hours") for p in D['ehbGains']) or none,
 XP=''.join(row(p['name'],f"{p['gained']/1e6:,.1f}M",'g' if p['gained']>=1e7 else 'w') for p in D['xpGains']) or none,
 ACH=''.join(f'<li class="rs"><span><b>{esc(a["name"])}</b> {esc(wom.achievement(a["title"]))}</span><time datetime="{wom.local(a["date"]):%Y-%m-%d}">{wom.day(wom.local(a["date"]),False)}</time></li>' for a in D['achievements']),
@@ -59,7 +73,6 @@ RANKS=''.join(f'<div><h3>{h}</h3><p>{p}</p><span class="guess">To confirm: what 
 ('Member ranks','Climb from Squire as you progress.',lambda n:n not in wom.STAFF+wom.SPECIAL)]))
 assert '@@' not in t
 # Public copy for hosting: no "To confirm" notes or unconfirmed rank descriptions.
-import re,os
 p=re.sub(r'<p>[^<]*</p><span class="guess">[^<]*</span>','',t)
 p=re.sub(r'<meta name="claude:search".*?>\n','',p)
 desc="Bootcamp is a friendly Old School RuneScape PvM clan. Free 1-on-1 help, beginner raids and bosses, and weekly events for every experience level."
