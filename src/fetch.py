@@ -5,6 +5,7 @@ import json,os,time,urllib.request
 from datetime import datetime,timezone
 GROUP=14142
 API='https://api.wiseoldman.net/v2'
+INVITE='https://discord.com/api/v10/invites/3hx3jBcs7Z?with_counts=true'
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','wom.json')
 
 def get(path,tries=4):
@@ -15,6 +16,17 @@ def get(path,tries=4):
         except (OSError,ValueError) as e:
             if n==tries-1:raise SystemExit(f'Wise Old Man request failed, keeping the last good data: {path}: {e}')
             time.sleep(15*2**n)
+
+def discord_members(old):
+    """Discord's own approximate count, read from the public invite. The clan figures don't depend on it,
+    so if Discord fails the last good count stays."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(INVITE,headers={'User-Agent':'bootcamp-website'}),timeout=30) as r:
+            count=json.load(r)['approximate_member_count']
+        if isinstance(count,int) and count>0:return count
+        print('Discord sent no member count, keeping the last one')
+    except (OSError,ValueError,KeyError,TypeError) as e:print('Discord request failed, keeping the last member count:',e)
+    return (old or {}).get('discordMembers')
 
 def when(s):return datetime.fromisoformat(s.replace('Z','+00:00'))
 
@@ -39,8 +51,6 @@ def collect(now):
     return {
         'fetched':now.isoformat(timespec='seconds'),
         'members':len(players),'exp':sum(p['exp'] for p in players),'ehp':sum(p['ehp'] for p in players),'ehb':sum(p['ehb'] for p in players),
-        'averageTotalLevel':average['skills']['overall']['level'],'maxedCombat':stats['maxedCombatCount'],'maxedTotal':stats['maxedTotalCount'],
-        'bosses':{b:v['kills'] for b,v in average['bosses'].items()},
         'roles':[{'role':r,'count':n} for r,n in sorted(roles.items(),key=lambda x:order.get(x[0],len(order)))],
         'events':sorted((c for c in contests if when(c['end'])>now),key=lambda c:when(c['start'])),
         'lastBoss':last,'ehbGains':gains('ehb'),'xpGains':gains('overall'),
@@ -49,7 +59,7 @@ def collect(now):
                         for a in get(f'/groups/{GROUP}/achievements?limit=20') if when(a['createdAt']).year>2000][:10]}
 
 def check(new,old):
-    for k in('members','exp','ehp','ehb','averageTotalLevel','bosses','roles'):
+    for k in('members','exp','ehp','ehb','roles'):
         if not new[k]:raise SystemExit(f'Wise Old Man sent no {k}, keeping the last good data')
     if old and new['members']<old['members']/2:
         raise SystemExit(f"Wise Old Man lists {new['members']} members, down from {old['members']}, keeping the last good data")
@@ -59,6 +69,7 @@ if __name__=='__main__':
     try:new=collect(datetime.now(timezone.utc))
     except (KeyError,TypeError,AttributeError) as e:raise SystemExit(f'Wise Old Man changed its data format, keeping the last good data: {e!r}')
     check(new,old)
+    new['discordMembers']=discord_members(old)
     with open(OUT+'.tmp','w') as f:json.dump(new,f,indent=1,ensure_ascii=False);f.write('\n')
     os.replace(OUT+'.tmp',OUT)
-    print('Saved',new['members'],'members,',len(new['events']),'events,',len(new['achievements']),'achievements')
+    print('Saved',new['members'],'members,',len(new['events']),'events,',len(new['achievements']),'achievements,',new['discordMembers'],'on Discord')

@@ -18,6 +18,8 @@ If Wise Old Man can't be reached or sends something odd, the run fails and the s
 - `src/fetch.py` gets the figures
 - `src/wom.py` holds boss names, icons and wording
 
+The Discord member count is Discord's own approximate figure, read from the public invite link. If that link stops working the last count stays.
+
 ## Credits
 
 - Clan figures: [Wise Old Man](https://wiseoldman.net/groups/14142)

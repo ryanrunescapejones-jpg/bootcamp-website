@@ -21,10 +21,10 @@ BOSS_ICONS=dict(
     tombs_of_amascut_expert='tumekensGuardian',tzkal_zuk='jalNibRek',tztok_jad='tzrekJad',vardorvis='butch',
     venenatis='venenatisSpiderling',vetion='vetionJr',vorkath='vorki',wintertodt='phoenix',
     yama='yami',zalcano='smolcano',zulrah='petSnakeling',)
-SKILLING_BOSSES={'wintertodt','tempoross','zalcano'}
 NAMES=dict(kril_tsutsaroth="K'ril Tsutsaroth",kreearra="Kree'arra",vetion="Vet'ion",calvarion="Calvar'ion",phosanis_nightmare="Phosani's Nightmare",
     tzkal_zuk='TzKal-Zuk',tztok_jad='TzTok-Jad',the_corrupted_gauntlet='Corrupted Gauntlet',overall='Total XP',ehp='Efficient hours played',ehb='Efficient hours bossed')
 STAFF=['owner','deputy_owner','general','officer','coordinator']
+# Temporary ranks given out for fun, left off the page.
 SPECIAL=['magician','kitten','gnome_child','iron','beast','competitor']
 
 def name(metric):return NAMES.get(metric) or re.sub(r'(?<=\w )(Of|The)\b',lambda m:m[0].lower(),metric.replace('_',' ').title())

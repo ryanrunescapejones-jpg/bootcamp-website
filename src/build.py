@@ -37,13 +37,14 @@ STONE=uri(noise(['#494034','#483e33','#463d32'],[45,42,13])),PARCH=uri(noise(['#
 FRAME=uri(frame([(I,I),('#857658','#5d5241'),('#6b5f4b','#4d4436'),('#5d5241','#3f382c'),('#4d4436','#5d5241'),('#2b251c','#6b5f4b'),(I,I)],('#c9a44c','#7d6126'))),
 PFRAME=uri(frame([(I,I),('#a08c62','#7a693f'),('#8d7b55','#6b5b36'),('#6b5b36','#8d7b55'),('#54462a','#a08c62'),('#b5a37a','#b5a37a'),('#c0ae88','#c0ae88')],('#6b5b36','#3d321c'))),
 STATS=''.join(f'<div class="cell"><div>{img(i,2)}<span><dt class="rs">{l}</dt><dd class="rs {c}">{v}</dd></span></div></div>' for i,l,v,c in[(i,l,*wom.stack(D[k])) for i,l,k in[('buildersBoots','Members','members'),('skillsIcon','Total XP','exp'),('antiqueLamp','Efficient hours played','ehp'),('combatIcon','Efficient hours bossed','ehb')]]),
-INV=''.join(f'<li class="cell rs"><b class="rs">{v}</b><i>{img(wom.icon(m,"boss",ic),3)}</i>{esc(wom.name(m))}</li>' for m,v in sorted(((m,v) for m,v in D['bosses'].items() if m not in wom.SKILLING_BOSSES),key=lambda x:-x[1])[:6]),
-AVG=f"{D['averageTotalLevel']:,}",MAXC=f"{D['maxedCombat']:,}",MAXT=f"{D['maxedTotal']:,}",DATE=wom.day(wom.local(D['fetched'])))
+DATE=wom.day(wom.local(D['fetched'])))
 row=lambda a,v,c='y',i='':f'<li>{i}<span class="nm rs">{esc(a)}</span><span class="rs {c}">{v}</span></li>'
 PHOTOS=[('nightmare','The gang at Nightmare'),('gwd','Big GWD Sesh'),('inferno','WhyteLotus Inferno!'),('fashionscape','Fashionscape Competition'),('hueycoatl','Hueycoatl Mass'),('hardest-boss',"OSRS's Hardest Boss"),('woodcutting','99 Woodcutting Party!')]
 def photo(n,c):
     w,h=Image.open(f'photos/{n}-small.webp').size
     return f'<figure style="--r:{w/h:.3f}"><a href="photos/{n}.webp"><img class="photo" src="photos/{n}-small.webp" width="{w}" height="{h}" alt="{esc(c)}" loading="lazy"></a><figcaption>{esc(c)}</figcaption></figure>'
+counts=[(D.get('discordMembers'),'Discord members'),(D['members'],'Clan members')]
+R(COUNTS=''.join(f'<div><dt class="rs">{l}</dt><dd class="rs">{n:,}</dd></div>' for n,l in counts if n))
 R(PHOTOS=''.join(photo(*x) for x in PHOTOS))
 L=D['lastBoss'];none='<li><span class="nm rs">Nothing yet this month</span></li>'
 R(LASTBOSS=f'''<div class="ev" style="margin-bottom:14px"><li style="list-style:none">{img(wom.icon(L['metric'],'boss',ic),2)}<div><h3>{esc(wom.name(L['metric']))}</h3><p>{wom.span(L['start'],L['end'])}. The clan logged {L['total']:,} kills.</p></div></li></div><ul class="rows">{''.join(row(p['name'],f"{p['gained']:,} kills") for p in L['top'])}</ul><a class="link rs" href="https://wiseoldman.net/competitions/{L['id']}">See the full results</a>''' if L else '<p>The first boss week results will show here.</p>',
@@ -53,7 +54,6 @@ XP=''.join(row(p['name'],f"{p['gained']/1e6:,.1f}M",'g' if p['gained']>=1e7 else
 ACH=''.join(f'<li class="rs"><span><b>{esc(a["name"])}</b> {esc(wom.achievement(a["title"]))}</span><time datetime="{wom.local(a["date"]):%Y-%m-%d}">{wom.day(wom.local(a["date"]),False)}</time></li>' for a in D['achievements']),
 RANKS=''.join(f'<div><h3>{h}</h3><p>{p}</p><span class="guess">To confirm: what these ranks mean</span><ul class="rows">'+''.join(row(wom.name(x['role']),f"{x['count']:,}",'y',img(wom.rank_icon(x['role'],ic),2)) for x in D['roles'] if r(x['role']))+'</ul></div>' for h,p,r in[
 ('Clan staff','Run the clan, its events and its Discord.',lambda n:n in wom.STAFF),
-('Special ranks','Given for a particular role or event.',lambda n:n in wom.SPECIAL),
 ('Member ranks','Climb from Squire as you progress.',lambda n:n not in wom.STAFF+wom.SPECIAL)]))
 assert '@@' not in t
 # Public copy for hosting: no "To confirm" notes or unconfirmed rank descriptions.
