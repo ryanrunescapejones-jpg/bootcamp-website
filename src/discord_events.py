@@ -16,7 +16,8 @@ def plain(s,limit=220):
     """Discord text without its markup, mentions and custom emoji, cut at a word."""
     s=re.sub(r'<a?:\w+:\d+>|<[@#][!&]?\d+>|<t:\d+(:\w)?>','',s or '')
     s=re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',s);s=re.sub(r'(?m)^(#{1,3}|-#|>+|[-*])\s+','',s);s=re.sub(r'\*+|~~|\|\||`+|__','',s)
-    s=' '.join(s.split())
+    lines=[' '.join(l.split()) for l in s.splitlines() if l.strip()]
+    s=' '.join(l if l[-1] in '.,:;!?' or l is lines[-1] else l+'.' for l in lines)
     return s if len(s)<=limit else s[:limit].rsplit(' ',1)[0].rstrip('.,;:!')+'…'
 
 def repeats(rule):
@@ -52,7 +53,7 @@ def collect(token,now):
         a,b=upcoming(e,now)
         out.append({'id':e['id'],'guild':guild,'title':plain(e['name'],100),'text':plain(e.get('description')),
             'start':a.isoformat(),'end':b.isoformat() if b else None,'live':e['status']==2,'repeats':repeats(e.get('recurrence_rule')),
-            'place':plain((e.get('entity_metadata') or {}).get('location') or names.get(e.get('channel_id')),80)})
+            'place':plain((e.get('entity_metadata') or {}).get('location') or (names.get(e.get('channel_id')) and f"{names[e['channel_id']]} voice channel"),80)})
     return sorted(out,key=lambda e:e['start'])
 
 def main():
