@@ -1,9 +1,9 @@
 {
- "fetched": "2026-12-26T14:32:25+00:00",
+ "fetched": "2026-12-26T17:22:55+00:00",
  "members": 489,
- "exp": 68214417699,
- "ehp": 181939.60063,
- "ehb": 61667.31169,
+ "exp": 68218344582,
+ "ehp": 181946.83471999998,
+ "ehb": 61671.82795,
  "roles": [
   {
    "role": "owner",
@@ -152,7 +152,7 @@
   },
   {
    "name": "Sir Inerror",
-   "gained": 30417951
+   "gained": 30270951
   },
   {
    "name": "Omni Kaiser",
@@ -160,7 +160,7 @@
   },
   {
    "name": "RazeIsDumb",
-   "gained": 26335922
+   "gained": 26837407
   }
  ],
  "achievements": [
@@ -215,5 +215,5 @@
    "date": "2026-12-25T23:05:15.214Z"
   }
  ],
- "discordMembers": 3402
+ "discordMembers": 3401
 }
