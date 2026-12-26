@@ -54,7 +54,7 @@ def collect(token,now):
 
 def main():
     token=os.environ.get('DISCORD_BOT_TOKEN','').strip()
-    if not token:return print('No DISCORD_BOT_TOKEN secret yet, so no Discord events')
+    if not token:return print('No bot token (repository secret BOT), so no Discord events')
     try:events=collect(token,datetime.now(timezone.utc))
     except (OSError,ValueError,KeyError,TypeError,IndexError) as e:
         why={401:'the bot token is wrong or was reset',403:'the bot is not in the server',404:'the bot is not in the server'}.get(getattr(e,'code',None),repr(e))

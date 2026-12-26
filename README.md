@@ -23,7 +23,7 @@ The Discord member count is Discord's own approximate figure, read from the publ
 
 ## Discord events
 
-"Upcoming events" shows the Discord server's own scheduled events. A bot reads them about twice an hour, and the site is published again when something changed. The bot only needs to be in the server, with the role that lets members see the event channels. Its token is the repository secret `DISCORD_BOT_TOKEN`. Never put the token in a file. If it leaks, press Reset Token in the Discord Developer Portal and update the secret.
+"Upcoming events" shows the Discord server's own scheduled events. A bot reads them about twice an hour, and the site is published again when something changed. The bot only needs to be in the server, with the role that lets members see the event channels. Its token is the repository secret `BOT`. Never put the token in a file. If it leaks, press Reset Token in the Discord Developer Portal and update the secret.
 
 ## Credits
 

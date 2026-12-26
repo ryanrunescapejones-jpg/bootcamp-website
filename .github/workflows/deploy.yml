@@ -29,7 +29,7 @@ jobs:
       - name: Read the Discord events
         run: python3 src/discord_events.py
         env:
-          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_BOT_TOKEN: ${{ secrets.BOT }}
       - id: figures
         name: Read the Wise Old Man figures, once a day
         continue-on-error: true
