@@ -39,10 +39,10 @@ def upcoming(e,now):
 
 def collect(token,now):
     guild=get('/invites/'+INVITE)['guild']['id']
+    # A public server answers bots that aren't in it with an empty list, so make sure that this one is a member.
+    me=get('/users/@me',token)['id'];roles=len(get(f'/guilds/{guild}/members/{me}',token)['roles'])
     found=[e for e in get(f'/guilds/{guild}/scheduled-events',token) if e['status'] in(1,2)]
-    if not found:
-        me=get('/users/@me',token)['id'];roles=len(get(f'/guilds/{guild}/members/{me}',token)['roles'])
-        print(f'Discord showed no upcoming events. The bot has {roles} roles, its own included; without the verified role it misses events in member channels.')
+    if not found:print(f'Discord shows no upcoming events. The bot has {roles} roles, its own included. Without the verified role it misses events in member channels.')
     names={}
     if any(e.get('channel_id') for e in found):
         try:names={c['id']:c['name'] for c in get(f'/guilds/{guild}/channels',token)}
