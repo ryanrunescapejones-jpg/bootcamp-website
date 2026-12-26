@@ -3,9 +3,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # New Wise Old Man figures once a day. GitHub can delay or drop a scheduled run, so the
-    # later times are spares: they do nothing when the figures are already from today (UTC).
-    - cron: '23 5,10,14 * * *'
+    # Twice an hour: Discord events every time, Wise Old Man figures on the first run after 05:00 UTC.
+    # GitHub can delay or drop scheduled runs. Nothing is published when nothing changed.
+    - cron: '11,41 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  # Saves new figures to data/wom.json. If this fails, nothing is published and the site keeps the last good ones.
+  # Saves new Discord events and Wise Old Man figures to data/. If a source fails, its last good copy stays.
   refresh:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
@@ -21,30 +21,39 @@ jobs:
     permissions:
       contents: write
     outputs:
-      needed: ${{ steps.check.outputs.needed }}
+      changed: ${{ steps.save.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - id: check
-        name: Check whether today's figures are already in
+      - name: Read the Discord events
+        run: python3 src/discord_events.py
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      - id: figures
+        name: Read the Wise Old Man figures, once a day
+        continue-on-error: true
         run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && grep -q "\"fetched\": \"$(date -u +%F)" data/wom.json
-          then echo needed=false; else echo needed=true; fi | tee -a "$GITHUB_OUTPUT"
-      - if: steps.check.outputs.needed == 'true'
-        run: python3 src/fetch.py
-      - name: Save the new figures
-        if: steps.check.outputs.needed == 'true'
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && { [ "$(date -u +%H)" -lt 5 ] || grep -q "\"fetched\": \"$(date -u +%F)" data/wom.json; }
+          then echo 'Not due'; else python3 src/fetch.py; fi
+      - id: save
+        name: Save what changed
         run: |
+          git add data
+          if git diff --cached --quiet; then echo changed=false >> "$GITHUB_OUTPUT"; exit; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/wom.json
-          git commit -m 'Refresh the Wise Old Man figures'
+          git commit -m 'Refresh the clan figures and events'
           git pull --rebase origin main
           git push origin HEAD:main
+          echo changed=true >> "$GITHUB_OUTPUT"
+      # One failed run, and so one email, a day at most when Wise Old Man stays down.
+      - name: Report a failed refresh
+        if: steps.figures.outcome == 'failure'
+        run: if [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$(date -u +%H%M)" -ge 2000 -a "$(date -u +%H%M)" -lt 2030 ]; then exit 1; fi
   deploy:
     needs: refresh
-    if: ${{ !cancelled() && needs.refresh.result != 'failure' && needs.refresh.outputs.needed != 'false' }}
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.refresh.outputs.changed == 'true') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

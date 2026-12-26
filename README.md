@@ -11,14 +11,19 @@ To preview on your own computer, run `pip install pillow`, then `python3 src/bui
 
 ## Clan figures
 
-Stats, events, achievements, gains and rank counts come from Wise Old Man once a day, at about 05:23 UTC, or at 10:23 or 14:23 if the earlier run was missed or failed. The figures are saved in `data/wom.json` and the site is then published again.
+Stats, competitions, achievements, gains and rank counts come from Wise Old Man once a day, on the first run after 05:00 UTC. The figures are saved in `data/wom.json` and the site is then published again.
 
-If Wise Old Man can't be reached or sends something odd, the run fails and the site keeps the last good figures. To refresh by hand, open the Actions tab, pick "Build and publish the site" and press "Run workflow".
+If Wise Old Man can't be reached or sends something odd, the site keeps the last good figures. To refresh by hand, open the Actions tab, pick "Build and publish the site" and press "Run workflow".
 
 - `src/fetch.py` gets the figures
+- `src/discord_events.py` gets the Discord events
 - `src/wom.py` holds boss names, icons and wording
 
 The Discord member count is Discord's own approximate figure, read from the public invite link. If that link stops working the last count stays.
+
+## Discord events
+
+"Upcoming events" shows the Discord server's own scheduled events. A bot reads them about twice an hour, and the site is published again when something changed. The bot only needs to be in the server, with the role that lets members see the event channels. Its token is the repository secret `DISCORD_BOT_TOKEN`. Never put the token in a file. If it leaks, press Reset Token in the Discord Developer Portal and update the secret.
 
 ## Credits
 

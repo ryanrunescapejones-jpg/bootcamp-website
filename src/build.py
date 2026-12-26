@@ -5,6 +5,7 @@ import json,base64,io,random,struct,os,shutil,html
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 import wom
+E=json.load(open('../data/events.json')) if os.path.exists('../data/events.json') else None
 D=json.load(open('../data/wom.json'));esc=html.escape
 ic=json.load(open('icons.json'));random.seed(14142)
 def img(n,s,alt=''):
@@ -48,6 +49,7 @@ R(COUNTS=''.join(f'<div><dt class="rs">{l}</dt><dd class="rs">{n:,}</dd></div>' 
 R(PHOTOS=''.join(photo(*x) for x in PHOTOS))
 L=D['lastBoss'];none='<li><span class="nm rs">Nothing yet this month</span></li>'
 R(LASTBOSS=f'''<div class="ev" style="margin-bottom:14px"><li style="list-style:none">{img(wom.icon(L['metric'],'boss',ic),2)}<div><h3>{esc(wom.name(L['metric']))}</h3><p>{wom.span(L['start'],L['end'])}. The clan logged {L['total']:,} kills.</p></div></li></div><ul class="rows">{''.join(row(p['name'],f"{p['gained']:,} kills") for p in L['top'])}</ul><a class="link rs" href="https://wiseoldman.net/competitions/{L['id']}">See the full results</a>''' if L else '<p>The first boss week results will show here.</p>',
+GATHER=json.dumps(E and [[esc(e['title']),esc(e['text']),esc(e['place']),e['repeats'],e['start'],e['end'],e['live'],f"https://discord.com/events/{e['guild']}/{e['id']}"] for e in E]).replace('</','<\\/'),
 EVENTS=json.dumps([[*map(esc,wom.event(e)),e['id'],e['start'],e['end'],img(wom.icon(e['metric'],e['kind'],ic),2)] for e in D['events'][:4]]).replace('</','<\\/'),
 EHB=''.join(row(p['name'],f"{p['gained']:,.1f} hours") for p in D['ehbGains']) or none,
 XP=''.join(row(p['name'],f"{p['gained']/1e6:,.1f}M",'g' if p['gained']>=1e7 else 'w') for p in D['xpGains']) or none,

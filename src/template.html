@@ -64,6 +64,8 @@ section,.stats{margin-top:44px}
 .y{color:var(--yellow)}.w{color:var(--white)}.g{color:var(--stack)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
 .ev{display:grid;gap:14px}.ev li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
+.gather{display:grid;gap:8px}.gather li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:12px 16px}
+.gather .day{text-align:center;color:var(--orange)}.gather .day b{display:block;font-weight:400;font-size:48px;color:var(--yellow);margin:2px 0 4px}.gather .when{text-align:right}.gather p{overflow-wrap:anywhere}.gather .link{padding:10px 0 4px}
 .ev li>img{justify-self:center}
 .rows li{display:flex;align-items:center;gap:12px;padding:8px 10px;min-height:42px}.rows li:nth-child(odd){background:#3a3329}
 .rows li>:last-child{margin-left:auto;text-align:right;flex:none}.rows .nm{color:var(--orange);flex:1}
@@ -87,7 +89,7 @@ footer{margin-top:52px;background:#0c0b09;padding:26px 0 40px;font-size:15px;col
 @media(max-width:960px){.burger{display:block}.bar nav{display:none;position:absolute;left:0;right:0;top:100%;background:#5d5447;border:2px solid var(--ink);border-width:2px 0;box-shadow:inset 0 2px 0 #857658,0 8px 0 rgba(0,0,0,.35);max-height:calc(100vh - 62px);overflow:auto}.bar.open nav{display:block}.bar ul{flex-direction:column;height:auto;padding:4px 0}.bar li a{flex:1;min-height:50px;padding:0 20px;font-size:32px}.bar li+li{border-top:2px solid #4a4237}.bar li a:hover,.bar li a:focus-visible{background:#756a5a}.bar li a::after{display:none}.bar li a[aria-current]{background:#3a3329}}
 @media(max-width:700px){.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.gal figure:first-child{grid-column:1/-1}.gal figure:not(:first-child) .photo{aspect-ratio:5/3;object-fit:cover}.about .lede{font-size:18px}.rs,h3,.menu h2{font-size:24px}h1{font-size:48px;line-height:1;text-shadow:3px 3px 0 var(--ink)}h2{font-size:32px}.bar b{font-size:32px}
 .hero{background:url(@@SCENE@@) 56% calc(100% + 55px)/960px 375px no-repeat,linear-gradient(#1d1420 calc(100% - 100px),#624220 0)}.hero .in{flex-direction:column;align-items:stretch;padding:24px 0 125px;gap:20px}.crew{width:auto}.crew dl{grid-template-columns:1fr 1fr;gap:8px}.crew dl:not(:has(div+div)){grid-template-columns:1fr}.crew dd{font-size:48px}
-.stats dl{gap:8px}.cell{padding:12px 8px}.cell dd{font-size:32px}.cell dt{font-size:24px}.stats .cell div{flex-direction:column;align-items:flex-start;gap:8px}
+.gather li{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 12px;padding:12px 8px;align-items:start}.gather .day{grid-row:1/span 2}.gather .day b{font-size:32px}.gather .when{grid-column:2;text-align:left}.stats dl{gap:8px}.cell{padding:12px 8px}.cell dd{font-size:32px}.cell dt{font-size:24px}.stats .cell div{flex-direction:column;align-items:flex-start;gap:8px}
 .body{padding:14px 6px 8px}.join h2{font-size:32px}.help li{grid-template-columns:64px minmax(0,1fr);gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -109,7 +111,8 @@ footer{margin-top:52px;background:#0c0b09;padding:26px 0 40px;font-size:15px;col
 <div><h3>Why join?</h3><ul><li>Learn PvM in a safe, friendly environment, with players who actually want to help you improve.</li><li>Take part in events, raids, and community challenges with zero elitism.</li><li>Celebrate every milestone, whether you’re after your first Fire Cape or learning to solo Theatre of Blood.</li><li>Connect with people who genuinely enjoy Old School RuneScape, from casual gamers to endgame grandmasters.</li></ul></div></div>
 <div class="gal">@@PHOTOS@@</div></div></section>
 <div class="stats panel"><h2 class="title">Clan stats</h2><div class="body"><dl>@@STATS@@</dl></div></div>
-<section id="events" class="two"><div class="panel"><h2 class="title">Upcoming events</h2><div class="body"><ul class="ev" id="ev"></ul></div></div>
+<section id="events" class="panel"><h2 class="title">Upcoming events</h2><div class="body"><ul class="gather" id="gather"></ul></div></section>
+<section id="competitions" class="two"><div class="panel"><h2 class="title">Upcoming competitions</h2><div class="body"><ul class="ev" id="ev"></ul></div></div>
 <div class="panel"><h2 class="title">Last boss week</h2><div class="body">@@LASTBOSS@@</div></div></section>
 <section id="members" class="two"><div class="scroll-panel chat"><h2 class="title" style="color:var(--jred);border-color:#8d7b55;box-shadow:none">Recent achievements</h2><div class="body"><ul>@@ACH@@</ul><a class="link rs" href="https://wiseoldman.net/groups/14142/achievements">See all achievements</a></div></div>
 <div class="panel"><h2 class="title">Top gains this month</h2><div class="body"><p>Past month to @@DATE@@.</p><h3 class="sub">Most bossing (EHB)</h3><ul class="rows">@@EHB@@</ul><h3 class="sub">Most experience</h3><ul class="rows">@@XP@@</ul></div></div></section>
@@ -129,6 +132,10 @@ const bar=document.querySelector('.bar'),burger=bar.querySelector('.burger'),men
 document.addEventListener('click',e=>menu(burger.contains(e.target)&&!bar.classList.contains('open')));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('open')){menu(false);burger.focus()}});
 const now=Date.now(),f=(d,o)=>new Intl.DateTimeFormat('en-GB',o).format(d),w={weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'};
-document.getElementById('ev').innerHTML=@@EVENTS@@.map(([t,k,id,a,b,im])=>{a=new Date(a);b=new Date(b);const h=Math.ceil((a-now)/36e5),[s,c]=now>b?['Finished','#9f9f9f']:now>=a?['On now','#0dc10d']:[h<48?`Starts in ${h} hour${h>1?'s':''}`:`Starts in ${Math.round(h/24)} days`,'#ffff00'];
-return `<li class="cell">${im}<div style="display:block"><h3>${t}</h3><p>${k}</p><p>${f(a,w)} to ${f(b,w)}, your time</p><p class="rs" style="color:${c};margin-top:8px">${s}</p><a class="link rs" href="https://wiseoldman.net/competitions/${id}">Event page</a></div></li>`}).join('')||'<li class="cell"><div style="display:block;grid-column:1/-1"><h3>No events booked yet</h3><p>New events are announced in our Discord.</p></div></li>';
+const E=@@GATHER@@,H=36e5,soon=(a,h=Math.ceil((a-now)/H))=>h<48?`Starts in ${h} hour${h>1?'s':''}`:`Starts in ${Math.round(h/24)} days`;
+document.getElementById('gather').innerHTML=(E||[]).map(([t,x,p,r,a,b,live,u])=>{a=new Date(a);b=b?new Date(b):new Date(+a+2*H);return{t,x,p,r,a,b,u,on:live||now>=a&&now<b}}).filter(e=>e.on||e.a>now).slice(0,6).map(({t,x,p,r,a,b,u,on})=>
+`<li class="cell"><span class="day rs">${f(a,{weekday:'short'})}<b class="rs">${a.getDate()}</b>${f(a,{month:'short'})}</span><span><h3>${t}</h3>${x?`<p>${x}</p>`:''}${p||r?`<p class="note" style="margin-top:4px">${[p,r].filter(Boolean).join('. ')}</p>`:''}</span><span class="when"><span class="rs" style="color:${on?'#0dc10d':'#ffff00'}">${on?'On now':soon(a)}</span><p>${f(a,{hour:'2-digit',minute:'2-digit'})}, your time</p><a class="link rs" href="${u}">View in Discord</a></span></li>`).join('')
+||`<li class="cell" style="display:block"><h3>${E?'No events booked right now':'See what\'s coming up'}</h3><p>${E?'New events are':'Our group events are'} announced in our Discord.</p><a class="link rs" href="https://discord.com/invite/3hx3jBcs7Z">Join our Discord</a></li>`;
+document.getElementById('ev').innerHTML=@@EVENTS@@.map(([t,k,id,a,b,im])=>{a=new Date(a);b=new Date(b);const [s,c]=now>b?['Finished','#9f9f9f']:now>=a?['On now','#0dc10d']:[soon(a),'#ffff00'];
+return `<li class="cell">${im}<div style="display:block"><h3>${t}</h3><p>${k}</p><p>${f(a,w)} to ${f(b,w)}, your time</p><p class="rs" style="color:${c};margin-top:8px">${s}</p><a class="link rs" href="https://wiseoldman.net/competitions/${id}">Competition page</a></div></li>`}).join('')||'<li class="cell"><div style="display:block;grid-column:1/-1"><h3>No competitions booked yet</h3><p>New ones are announced in our Discord.</p></div></li>';
 }</script></body></html>
