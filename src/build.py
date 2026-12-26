@@ -64,6 +64,9 @@ p=re.sub(r'<p>[^<]*</p><span class="guess">[^<]*</span>','',t)
 p=re.sub(r'<meta name="claude:search".*?>\n','',p)
 desc="Bootcamp is a friendly Old School RuneScape PvM clan. Free 1-on-1 help, beginner raids and bosses, and weekly events for every experience level."
 url='https://bootcamp.10boot.com/'
+# Visit counts at https://10boot.goatcounter.com. 10boot.com shares the account, so the paths here start with the host name.
+p=p.replace('</body>',"""<script>window.goatcounter={path:p=>location.host+p}</script>
+<script data-goatcounter="https://10boot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body>""")
 p=p.replace('<title>Bootcamp clan homepage</title>',f"""<title>Bootcamp - Old School RuneScape PvM clan</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}"><link rel="icon" href="/favicon.png" type="image/png">
