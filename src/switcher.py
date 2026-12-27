@@ -3,7 +3,7 @@
 This file is identical in 10boot-website, bootcamp-website and guides-website. Change all three together."""
 
 # Set to True, in all three repositories, when the guides are ready to be linked from 10boot.com and Bootcamp.
-GUIDES_OPEN = False
+GUIDES_OPEN = True
 # name, address, line underneath
 SITES = [('10Boot', 'https://10boot.com/', 'Videos and streams'),
          ('Bootcamp', 'https://bootcamp.10boot.com/', 'Clan and events'),

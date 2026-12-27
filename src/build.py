@@ -4,7 +4,7 @@ Run from any folder: python3 src/build.py (needs Pillow)."""
 import json,base64,calendar,hashlib,io,random,re,struct,os,shutil,html
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
-import wom,event_text,switcher
+import wom,event_text,switcher,construction
 E=json.load(open('../data/events.json')) if os.path.exists('../data/events.json') else None
 D=json.load(open('../data/wom.json'));esc=html.escape
 ic=json.load(open('icons.json'));random.seed(14142)
@@ -42,7 +42,7 @@ def write(p,s):
 def asset(name,s):
     # The address changes with the content, so browsers never mix a new page with an old file.
     write('assets/'+name,s);return f'/assets/{name}?{hashlib.sha256(s.encode()).hexdigest()[:10]}'
-CSS=asset('site.css',fill(rd('style.css')+switcher.CSS,PLAIN=F('plain12.woff2'),BOLD=F('bold12.woff2'),QUILL=F('quill.woff2'),SCENE=uri(Image.open('scene.png')),
+CSS=asset('site.css',fill(rd('style.css')+switcher.CSS+construction.CSS,PLAIN=F('plain12.woff2'),BOLD=F('bold12.woff2'),QUILL=F('quill.woff2'),SCENE=uri(Image.open('scene.png')),
 STONE=uri(noise(['#494034','#483e33','#463d32'],[45,42,13])),PARCH=uri(noise(['#cbba95','#c8b791','#cdbd9a'],[60,22,18])),
 FRAME=uri(frame([(I,I),('#857658','#5d5241'),('#6b5f4b','#4d4436'),('#5d5241','#3f382c'),('#4d4436','#5d5241'),('#2b251c','#6b5f4b'),(I,I)],('#c9a44c','#7d6126'))),
 PFRAME=uri(frame([(I,I),('#a08c62','#7a693f'),('#8d7b55','#6b5b36'),('#6b5b36','#8d7b55'),('#54462a','#a08c62'),('#b5a37a','#b5a37a'),('#c0ae88','#c0ae88')],('#6b5b36','#3d321c')))))
@@ -115,7 +115,7 @@ PAGES=[('','Join',join,'Bootcamp - Old School RuneScape PvM clan','Bootcamp is a
 # Visit counts at https://10boot.goatcounter.com. 10boot.com shares the account, so the paths there start with the host name.
 for path,label,body,title,desc,extra,more in PAGES:
     nav=''.join(f'<li><a class="rs" href="/{p[0]}"{" aria-current=page" if p[0]==path else ""}>{p[1]}</a></li>' for p in PAGES)
-    write(path+'index.html',fill(rd('layout.html'),BRAND=switcher.html('Bootcamp',img('buildersBoots',1)+'<b class="rs">Bootcamp</b>'),TITLE=title,DESC=desc,URL='https://bootcamp.10boot.com/'+path,CSS=CSS,NAV=nav,PAGE=body,
+    write(path+'index.html',fill(rd('layout.html'),TAPE=construction.HTML,BRAND=switcher.html('Bootcamp',img('buildersBoots',1)+'<b class="rs">Bootcamp</b>'),TITLE=title,DESC=desc,URL='https://bootcamp.10boot.com/'+path,CSS=CSS,NAV=nav,PAGE=body,
         SCRIPTS=f'<script>const DATA={script(dict(base,**extra))}</script>\n<script src="{SITE}"></script>{more}'))
 b=Image.open(io.BytesIO(base64.b64decode(ic['buildersBoots']))).convert('RGBA');f=Image.new('RGBA',(32,32));f.paste(b,((32-b.width)//2,(32-b.height)//2));f.resize((96,96),0).save('../site/favicon.png')
 shutil.copy('social.png','../site/social.png');shutil.copytree('photos','../site/photos',dirs_exist_ok=True)
