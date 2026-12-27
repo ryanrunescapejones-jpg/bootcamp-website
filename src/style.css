@@ -90,7 +90,7 @@ section,.stats{margin-top:44px}
 .up{margin-bottom:20px}
 footer{margin-top:52px;background:#0c0b09;padding:26px 0 40px;font-size:15px;color:#b9ae95}footer p+p{margin-top:8px}
 @media(min-width:1921px){.hero{background-size:2560px 1000px;background-position:50% calc(100% + 200px);min-height:620px}}
-@media(max-width:1100px){.hero{background-position-x:calc(50% + 260px)}}
+@media(max-width:1100px){.hero{background-position-x:calc(50% + 45px)}}
 @media(max-width:900px){.two,.ranks,.help,.about,.ways{grid-template-columns:minmax(0,1fr)}.stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){.burger{display:block}.bar nav{display:none;position:absolute;left:0;right:0;top:100%;background:#5d5447;border:2px solid var(--ink);border-width:2px 0;box-shadow:inset 0 2px 0 #857658,0 8px 0 rgba(0,0,0,.35);max-height:calc(100vh - 62px);overflow:auto}.bar.open nav{display:block}.bar ul{flex-direction:column;height:auto;padding:4px 0}.bar li a{flex:1;min-height:50px;padding:0 20px;font-size:32px}.bar li+li{border-top:2px solid #4a4237}.bar li a:hover,.bar li a:focus-visible{background:#756a5a}.bar li a::after{display:none}.bar li a[aria-current]{background:#3a3329}}
 @media(max-width:700px){.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.gal figure:first-child{grid-column:1/-1}.gal figure:not(:first-child) .photo{aspect-ratio:5/3;object-fit:cover}.about .lede{font-size:18px}.rs,h3,.menu h2{font-size:24px}h1{font-size:48px;line-height:1;text-shadow:3px 3px 0 var(--ink)}h2{font-size:32px}.bar b{font-size:32px}
