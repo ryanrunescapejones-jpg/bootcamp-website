@@ -17,6 +17,10 @@ To preview on your own computer, run `pip install pillow`, then `python3 src/bui
 
 Everything used to be on the front page. `src/site.js` sends old links such as `/#events` to the Clan Hub.
 
+## Site switcher
+
+The arrow beside the logo opens a menu of all three sites. It's `src/switcher.py`, and the file is identical in 10boot-website, bootcamp-website and guides-website, so change all three together. The menus only list their own site's pages. Set `GUIDES_OPEN` to `True` in all three when the guides are ready to be linked from the other sites.
+
 ## Clan figures
 
 Stats, competitions, the race standings, records, raids, achievements, gains and rank counts come from Wise Old Man once a day, on the first run after 05:00 UTC. The figures are saved in `data/wom.json` and the site is then published again.

@@ -26,7 +26,6 @@ a{color:inherit}a:focus-visible{outline:2px solid var(--yellow);outline-offset:2
 .bar a{text-decoration:none;display:flex;align-items:center}.bar .in>a{gap:12px}.bar b{font-weight:400;font-size:32px;color:var(--yellow)}
 .bar ul{display:flex;height:100%}.bar li{display:flex}.bar li a{position:relative;white-space:nowrap;padding:0 12px 4px;color:var(--orange)}.bar li a:hover{color:var(--white)}
 .bar li a[aria-current]{color:var(--yellow)}.bar li a::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:4px}.bar li a:hover::after{background:#857658}.bar li a[aria-current]::after{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
-.bar .back a{color:var(--white)}.bar .back a:hover{color:var(--yellow)}
 .burger{display:none;align-self:center;width:48px;height:44px;padding:0;cursor:pointer;background:#5d5447;border:2px solid var(--ink);box-shadow:inset 2px 2px 0 #857658,inset -2px -2px 0 #3a3329}
 .burger i,.burger i::before,.burger i::after{content:"";display:block;width:24px;height:4px;margin:auto;background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}.burger i{position:relative}.burger i::before,.burger i::after{position:absolute;top:-8px}.burger i::after{top:8px}
 .open .burger i{background:none;box-shadow:none}.open .burger i::before,.open .burger i::after{top:0;transform:rotate(45deg);box-shadow:none}.open .burger i::after{transform:rotate(-45deg)}
