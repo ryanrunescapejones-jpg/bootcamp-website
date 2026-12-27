@@ -1,9 +1,9 @@
 {
- "fetched": "2026-12-26T17:22:55+00:00",
+ "fetched": "2026-12-27T09:24:59+00:00",
  "members": 489,
- "exp": 68218344582,
- "ehp": 181946.83471999998,
- "ehb": 61671.82795,
+ "exp": 68245160404,
+ "ehp": 182012.07257,
+ "ehb": 61715.65402,
  "roles": [
   {
    "role": "owner",
@@ -141,14 +141,14 @@
    "gained": 75.28571
   },
   {
-   "name": "IronWantToDi",
-   "gained": 63.11464
+   "name": "Quirke",
+   "gained": 64.38996
   }
  ],
  "xpGains": [
   {
    "name": "Quirke",
-   "gained": 39823624
+   "gained": 42818344
   },
   {
    "name": "Sir Inerror",
@@ -160,10 +160,40 @@
   },
   {
    "name": "RazeIsDumb",
-   "gained": 26837407
+   "gained": 27639922
   }
  ],
  "achievements": [
+  {
+   "name": "fluffyz im",
+   "title": "200 The Corrupted Gauntlet kills",
+   "date": "2026-12-27T09:08:16.681Z"
+  },
+  {
+   "name": "Magicsnowmen",
+   "title": "500 Collections Logged",
+   "date": "2026-12-27T03:51:02.216Z"
+  },
+  {
+   "name": "macirons",
+   "title": "99 Defence",
+   "date": "2026-12-27T02:48:49.905Z"
+  },
+  {
+   "name": "whocarryboat",
+   "title": "50 Sol Heredit kills",
+   "date": "2026-12-27T01:50:51.243Z"
+  },
+  {
+   "name": "eepysloth",
+   "title": "1k Yama kills",
+   "date": "2026-12-26T22:06:59.381Z"
+  },
+  {
+   "name": "RazeIsDumb",
+   "title": "50m Strength",
+   "date": "2026-12-26T20:16:26.789Z"
+  },
   {
    "name": "Strong Kid",
    "title": "500 Araxxor kills",
@@ -183,37 +213,7 @@
    "name": "kiebievc",
    "title": "500 Collections Logged",
    "date": "2026-12-25T23:06:15.947Z"
-  },
-  {
-   "name": "GoulashCat",
-   "title": "200 The Corrupted Gauntlet kills",
-   "date": "2026-12-25T23:05:55.309Z"
-  },
-  {
-   "name": "IronWantToDi",
-   "title": "1k Vardorvis kills",
-   "date": "2026-12-25T23:05:36.447Z"
-  },
-  {
-   "name": "PVM Drow",
-   "title": "100 Chambers Of Xeric kills",
-   "date": "2026-12-25T23:05:31.895Z"
-  },
-  {
-   "name": "Raaaaasta",
-   "title": "200m Overall Exp.",
-   "date": "2026-12-25T23:05:20.081Z"
-  },
-  {
-   "name": "Raaaaasta",
-   "title": "500 Alchemical Hydra kills",
-   "date": "2026-12-25T23:05:20.081Z"
-  },
-  {
-   "name": "janAlekantua",
-   "title": "1k Kraken kills",
-   "date": "2026-12-25T23:05:15.214Z"
   }
  ],
- "discordMembers": 3401
+ "discordMembers": 3408
 }
