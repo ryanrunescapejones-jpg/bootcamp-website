@@ -6,7 +6,7 @@
   "description": "Hosting on behalf of Sweetboyazra\n\nDate and time: Discord will automatically adjusted to your local timezone\n\nWorld: 500\n\nLocation: Clan hall (by the GE) then Nex's lair\n\nRequirements: Have created The Frozen Key to access Nex's lair and ecumenical keys for quicker access to her lair.",
   "start": "2026-12-27T00:00:00+00:00",
   "end": null,
-  "live": false,
+  "live": true,
   "repeats": null,
   "location": ""
  },
