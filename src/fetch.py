@@ -1,8 +1,9 @@
 """Saves the clan's Wise Old Man figures to ../data/wom.json, which build.py reads.
 Run from any folder: python3 src/fetch.py. The file is only replaced when every request worked and the
 figures look right, so a failed run leaves the last good copy in place."""
-import json,os,time,urllib.request
+import json,os,time,urllib.parse,urllib.request
 from datetime import datetime,timezone
+from zoneinfo import ZoneInfo
 GROUP=14142
 API='https://api.wiseoldman.net/v2'
 INVITE='https://discord.com/api/v10/invites/3hx3jBcs7Z?with_counts=true'
@@ -34,6 +35,18 @@ def gains(metric):
     rows=[(m['player']['displayName'],m['data']['gained']) for m in get(f'/groups/{GROUP}/gained?metric={metric}&period=month&limit=4')]
     return [{'name':n,'gained':g} for n,g in sorted(rows,key=lambda r:-r[1])[:4] if g>0]
 
+RAIDS=['chambers_of_xeric','chambers_of_xeric_challenge_mode','theatre_of_blood','theatre_of_blood_hard_mode','tombs_of_amascut','tombs_of_amascut_expert']
+def raids(now):
+    """Raids members finished since the 1st of the month, UK time. Three members finishing one together counts as three."""
+    first=now.astimezone(ZoneInfo('Europe/London')).replace(day=1,hour=0,minute=0,second=0,microsecond=0)
+    zulu=lambda d:d.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    span=urllib.parse.urlencode({'startDate':zulu(first),'endDate':zulu(now)})
+    return {'month':f'{first:%Y-%m}','done':sum(max(0,m['data']['gained']) for r in RAIDS for m in get(f'/groups/{GROUP}/gained?metric={r}&{span}'))}
+
+def standings(contest,places):
+    rows=[(p['player']['displayName'],p['progress']['gained']) for p in get(f"/competitions/{contest['id']}")['participations']]
+    return {**contest,'total':sum(g for _,g in rows),'top':[{'name':n,'gained':g} for n,g in sorted(rows,key=lambda r:-r[1])[:places] if g>0]}
+
 def collect(now):
     group=get(f'/groups/{GROUP}');stats=get(f'/groups/{GROUP}/statistics')
     average=stats['averageStats']['data'];players=[m['player'] for m in group['memberships']]
@@ -45,15 +58,15 @@ def collect(now):
     contests=[{'id':c['id'],'title':c['title'],'metric':c['metric'],'kind':kind(c['metric']),'start':c['startsAt'],'end':c['endsAt']}
               for c in get(f'/groups/{GROUP}/competitions') if c.get('visible',True)]
     last=max((c for c in contests if c['kind']=='boss' and when(c['end'])<=now),key=lambda c:when(c['end']),default=None)
-    if last:
-        rows=[(p['player']['displayName'],p['progress']['gained']) for p in get(f"/competitions/{last['id']}")['participations']]
-        last={**last,'total':sum(g for _,g in rows),'top':[{'name':n,'gained':g} for n,g in sorted(rows,key=lambda r:-r[1])[:5] if g>0]}
+    race=min((c for c in contests if when(c['start'])<=now<when(c['end'])),key=lambda c:when(c['end']),default=None)
     return {
         'fetched':now.isoformat(timespec='seconds'),
         'members':len(players),'exp':sum(p['exp'] for p in players),'ehp':sum(p['ehp'] for p in players),'ehb':sum(p['ehb'] for p in players),
         'roles':[{'role':r,'count':n} for r,n in sorted(roles.items(),key=lambda x:order.get(x[0],len(order)))],
         'events':sorted((c for c in contests if when(c['end'])>now),key=lambda c:when(c['start'])),
-        'lastBoss':last,'ehbGains':gains('ehb'),'xpGains':gains('overall'),
+        'lastBoss':last and standings(last,5),'race':race and {**standings(race,10),'at':now.isoformat(timespec='seconds')},
+        'raids':raids(now),'ehbRecords':[{'name':r['player']['displayName'],'value':r['value']} for r in get(f'/groups/{GROUP}/records?metric=ehb&period=week&limit=5')][:5],
+        'bosses':list(average['bosses']),'skills':list(average['skills']),'ehbGains':gains('ehb'),'xpGains':gains('overall'),
         # Achievements dated 1970 are ones Wise Old Man can't date.
         'achievements':[{'name':a['player']['displayName'],'title':a['name'],'date':a['createdAt']}
                         for a in get(f'/groups/{GROUP}/achievements?limit=20') if when(a['createdAt']).year>2000][:10]}

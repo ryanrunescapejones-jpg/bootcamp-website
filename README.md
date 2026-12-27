@@ -1,17 +1,25 @@
 # Bootcamp clan website
 
-The homepage for Bootcamp, an Old School RuneScape PvM clan.
+The site for Bootcamp, an Old School RuneScape PvM clan: https://bootcamp.10boot.com
+
+| Page | For | File |
+| --- | --- | --- |
+| `/` Join | Newcomers | `src/pages/join.html` |
+| `/clan-hub/` Clan Hub | What's going on in the clan | `src/pages/clan-hub.html` |
+| `/my-bootcamp/` My Bootcamp | One player's own progress | `src/pages/my-bootcamp.html` and `src/my-bootcamp.js` |
 
 ## Making a change
 
-1. Edit the wording or layout in `src/template.html`. Don't edit the clan figures, which are fetched (see below).
+1. Edit the wording or layout in `src/pages/`. The menu and footer are in `src/layout.html` and the look is in `src/style.css`. Don't edit the clan figures, which are fetched (see below).
 2. Commit to `main`. GitHub builds and publishes the site by itself.
 
-To preview on your own computer, run `pip install pillow`, then `python3 src/build.py`, and open `site/index.html`.
+To preview on your own computer, run `pip install pillow`, then `python3 src/build.py` and `python3 -m http.server -d site`, and open http://localhost:8000.
+
+Everything used to be on the front page. `src/site.js` sends old links such as `/#events` to the Clan Hub.
 
 ## Clan figures
 
-Stats, competitions, achievements, gains and rank counts come from Wise Old Man once a day, on the first run after 05:00 UTC. The figures are saved in `data/wom.json` and the site is then published again.
+Stats, competitions, the race standings, records, raids, achievements, gains and rank counts come from Wise Old Man once a day, on the first run after 05:00 UTC. The figures are saved in `data/wom.json` and the site is then published again.
 
 If Wise Old Man can't be reached or sends something odd, the site keeps the last good figures. To refresh by hand, open the Actions tab, pick "Build and publish the site" and press "Run workflow".
 
@@ -22,11 +30,21 @@ If Wise Old Man can't be reached or sends something odd, the site keeps the last
 
 The Discord member count is Discord's own approximate figure, read from the public invite link. If that link stops working the last count stays.
 
+## Clan goal
+
+The target is `GOAL` in `src/build.py`. `src/fetch.py` counts CoX, ToB and ToA, hard modes included, from the 1st of the month, so a new month starts from zero by itself. Every member's completion counts, so three members in one raid add three.
+
+## My Bootcamp
+
+The visitor's browser asks Wise Old Man for the name they enter. Nothing about them is kept on the site; the name is remembered on their own device. One look-up takes 5 requests, and Wise Old Man allows each visitor 20 a minute.
+
+What to fight next uses the boss finder's data and rules. `src/finder/` is a copy of `bosses.js`, `pick.js` and the boss pictures in `src/finder/` of the guides-website repository, so copy them again when they change there.
+
 ## Discord events
 
 "Upcoming events" shows the Discord server's own scheduled events. A bot reads them about twice an hour, and the site is published again when something changed. The bot only needs to be in the server, with the role that lets members see the event channels. Its token is the repository secret `BOT`. Never put the token in a file. If it leaks, press Reset Token in the Discord Developer Portal and update the secret.
 
-The cards show a host, world, location or requirements only when the description says so, on lines such as `Hosted by ...`, `World:`, `Location:` and `Requirements:`. The rest goes under "Details". The What's On strip under the banner is made from the same events and competitions.
+The cards show a host, world, location or requirements only when the description says so, on lines such as `Hosted by ...`, `World:`, `Location:` and `Requirements:`. The rest goes under "Details". The What's On strip under the banner on Join and Clan Hub is made from the same events and competitions.
 
 ## Credits
 

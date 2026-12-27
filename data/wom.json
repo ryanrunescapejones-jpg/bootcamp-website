@@ -1,9 +1,9 @@
 {
- "fetched": "2026-12-27T09:24:59+00:00",
+ "fetched": "2026-12-27T15:41:30+00:00",
  "members": 489,
- "exp": 68245160404,
- "ehp": 182012.07257,
- "ehb": 61715.65402,
+ "exp": 68254330105,
+ "ehp": 182031.11657,
+ "ehb": 61728.54589,
  "roles": [
   {
    "role": "owner",
@@ -127,6 +127,185 @@
    }
   ]
  },
+ "race": {
+  "id": 171312,
+  "title": "Skill of the Week - Slayer!",
+  "metric": "slayer",
+  "kind": "skill",
+  "start": "2026-12-25T23:00:00.000Z",
+  "end": "2027-01-01T23:00:00.000Z",
+  "total": 6608931,
+  "top": [
+   {
+    "name": "sirtvjk",
+    "gained": 1129905
+   },
+   {
+    "name": "RazeIsDumb",
+    "gained": 540406
+   },
+   {
+    "name": "GaolerMillie",
+    "gained": 508460
+   },
+   {
+    "name": "Quirke",
+    "gained": 480673
+   },
+   {
+    "name": "vicenteg3",
+    "gained": 464122
+   },
+   {
+    "name": "m1schievous",
+    "gained": 445480
+   },
+   {
+    "name": "Dota4life",
+    "gained": 377957
+   },
+   {
+    "name": "chesty96",
+    "gained": 237325
+   },
+   {
+    "name": "Rexlee2113",
+    "gained": 221966
+   },
+   {
+    "name": "Strong Kid",
+    "gained": 206632
+   }
+  ],
+  "at": "2026-12-27T15:41:30+00:00"
+ },
+ "raids": {
+  "month": "2026-12",
+  "done": 1816
+ },
+ "ehbRecords": [
+  {
+   "name": "h marine",
+   "value": 70.4078
+  },
+  {
+   "name": "Fluffy2z",
+   "value": 51.8511
+  },
+  {
+   "name": "tszoof",
+   "value": 41.5506
+  },
+  {
+   "name": "gray btw",
+   "value": 37.4395
+  },
+  {
+   "name": "Alliee",
+   "value": 36.12
+  }
+ ],
+ "bosses": [
+  "abyssal_sire",
+  "alchemical_hydra",
+  "amoxliatl",
+  "araxxor",
+  "artio",
+  "barrows_chests",
+  "brutus",
+  "bryophyta",
+  "callisto",
+  "calvarion",
+  "cerberus",
+  "chambers_of_xeric",
+  "chambers_of_xeric_challenge_mode",
+  "chaos_elemental",
+  "chaos_fanatic",
+  "commander_zilyana",
+  "corporeal_beast",
+  "crazy_archaeologist",
+  "dagannoth_prime",
+  "dagannoth_rex",
+  "dagannoth_supreme",
+  "deranged_archaeologist",
+  "doom_of_mokhaiotl",
+  "duke_sucellus",
+  "general_graardor",
+  "giant_mole",
+  "grotesque_guardians",
+  "hespori",
+  "kalphite_queen",
+  "king_black_dragon",
+  "kraken",
+  "kreearra",
+  "kril_tsutsaroth",
+  "lunar_chests",
+  "mad_angel",
+  "maggot_king",
+  "mimic",
+  "nex",
+  "nightmare",
+  "phosanis_nightmare",
+  "obor",
+  "phantom_muspah",
+  "sarachnis",
+  "scorpia",
+  "scurrius",
+  "shellbane_gryphon",
+  "skotizo",
+  "sol_heredit",
+  "spindel",
+  "tempoross",
+  "the_gauntlet",
+  "the_corrupted_gauntlet",
+  "the_fractured_archive",
+  "the_hueycoatl",
+  "the_leviathan",
+  "the_royal_titans",
+  "the_whisperer",
+  "theatre_of_blood",
+  "theatre_of_blood_hard_mode",
+  "thermonuclear_smoke_devil",
+  "tombs_of_amascut",
+  "tombs_of_amascut_expert",
+  "tzkal_zuk",
+  "tztok_jad",
+  "vardorvis",
+  "venenatis",
+  "vetion",
+  "vorkath",
+  "wintertodt",
+  "yama",
+  "zalcano",
+  "zulrah"
+ ],
+ "skills": [
+  "overall",
+  "attack",
+  "defence",
+  "strength",
+  "hitpoints",
+  "ranged",
+  "prayer",
+  "magic",
+  "cooking",
+  "woodcutting",
+  "fletching",
+  "fishing",
+  "firemaking",
+  "crafting",
+  "smithing",
+  "mining",
+  "herblore",
+  "agility",
+  "thieving",
+  "slayer",
+  "farming",
+  "runecrafting",
+  "hunter",
+  "construction",
+  "sailing"
+ ],
  "ehbGains": [
   {
    "name": "dironedcrab",
@@ -134,7 +313,7 @@
   },
   {
    "name": "Sir Inerror",
-   "gained": 83.17932
+   "gained": 81.604
   },
   {
    "name": "Omni Kaiser",
@@ -142,17 +321,17 @@
   },
   {
    "name": "Quirke",
-   "gained": 64.38996
+   "gained": 65.12568
   }
  ],
  "xpGains": [
   {
    "name": "Quirke",
-   "gained": 42818344
+   "gained": 42964404
   },
   {
    "name": "Sir Inerror",
-   "gained": 30270951
+   "gained": 29876375
   },
   {
    "name": "Omni Kaiser",
@@ -160,10 +339,15 @@
   },
   {
    "name": "RazeIsDumb",
-   "gained": 27639922
+   "gained": 27840061
   }
  ],
  "achievements": [
+  {
+   "name": "chesty96",
+   "title": "500 Shellbane Gryphon kills",
+   "date": "2026-12-27T14:06:53.921Z"
+  },
   {
    "name": "fluffyz im",
    "title": "200 The Corrupted Gauntlet kills",
@@ -208,11 +392,6 @@
    "name": "chesty96",
    "title": "100 The Fractured Archive kills",
    "date": "2026-12-26T01:42:39.032Z"
-  },
-  {
-   "name": "kiebievc",
-   "title": "500 Collections Logged",
-   "date": "2026-12-25T23:06:15.947Z"
   }
  ],
  "discordMembers": 3408
