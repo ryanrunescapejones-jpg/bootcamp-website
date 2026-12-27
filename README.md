@@ -40,7 +40,9 @@ The target is `GOAL` in `src/build.py`. `src/fetch.py` counts CoX, ToB and ToA, 
 
 ## My Bootcamp
 
-The visitor's browser asks Wise Old Man for the name they enter. Nothing about them is kept on the site; the name is remembered on their own device. One look-up takes 5 requests, and Wise Old Man allows each visitor 20 a minute.
+The visitor's browser asks Wise Old Man for the name they enter. Nothing about them is kept on the site; the name is remembered on their own device. One look-up takes 5 requests, and Wise Old Man allows each visitor 20 a minute. Someone who isn't in the clan only gets What to fight next.
+
+"Read the Guide" shows when the guide is in the guides site's sitemap, so new guides appear by themselves.
 
 What to fight next uses the boss finder's data and rules. `src/finder/` is a copy of `bosses.js`, `pick.js` and the boss pictures in `src/finder/` of the guides-website repository, so copy them again when they change there.
 
