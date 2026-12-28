@@ -1,10 +1,10 @@
-"""Builds the public site into ../site: the three pages in pages/ inside layout.html, with style.css, the scripts,
+"""Builds the public site into ../site: the pages in pages/ inside layout.html, with style.css, the scripts,
 icons.json, scene.png and the fonts in this folder, and the clan figures that fetch.py saved in ../data/wom.json.
 Run from any folder: python3 src/build.py (needs Pillow)."""
 import json,base64,calendar,hashlib,io,random,re,struct,os,shutil,html
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
-import wom,event_text,switcher,construction
+import wom,event_text,switcher,construction,counter
 E=json.load(open('../data/events.json')) if os.path.exists('../data/events.json') else None
 D=json.load(open('../data/wom.json'));esc=html.escape
 ic=json.load(open('icons.json'));random.seed(14142)
@@ -112,11 +112,15 @@ base=dict(events=E and [discord_event(e) for e in E],contests=[contest(e) for e 
 PAGES=[('','Join',join,'Bootcamp - Old School RuneScape PvM clan','Bootcamp is a friendly Old School RuneScape PvM clan. Free 1-on-1 help, beginner raids and bosses, and weekly events for every experience level.',{},''),
 ('clan-hub/','Clan Hub',hub,'Clan Hub - Bootcamp','Upcoming events, competitions, recent achievements and ranks for the Bootcamp clan in Old School RuneScape.',{},''),
 ('my-bootcamp/','My Bootcamp',rd('pages/my-bootcamp.html'),'My Bootcamp','Enter your Old School RuneScape username to see your gains, your next milestones and what to fight next.',dict(names=names,ranks=ranks),f'<script src="{MINE}"></script>')]
-# Visit counts at https://10boot.goatcounter.com. 10boot.com shares the account, so the paths there start with the host name.
-for path,label,body,title,desc,extra,more in PAGES:
+SITE_URL='https://bootcamp.10boot.com/'
+# GitHub shows 404.html for any address that doesn't exist. It isn't in the menu or the sitemap.
+MISSING=('404.html','',rd('pages/404.html'),'Page not found - Bootcamp','That page does not exist.',{},'')
+for path,label,body,title,desc,extra,more in PAGES+[MISSING]:
     nav=''.join(f'<li><a class="rs" href="/{p[0]}"{" aria-current=page" if p[0]==path else ""}>{p[1]}</a></li>' for p in PAGES)
-    write(path+'index.html',fill(rd('layout.html'),TAPE=construction.HTML,BRAND=switcher.html('Bootcamp',img('buildersBoots',1)+'<b class="rs">Bootcamp</b>'),TITLE=title,DESC=desc,URL='https://bootcamp.10boot.com/'+path,CSS=CSS,NAV=nav,PAGE=body,
+    write(path if path.endswith('.html') else path+'index.html',fill(rd('layout.html'),TAPE=construction.HTML,BRAND=switcher.html('Bootcamp',img('buildersBoots',1)+'<b class="rs">Bootcamp</b>'),TITLE=title,DESC=desc,URL=SITE_URL+path,INDEX=f'<link rel="canonical" href="{SITE_URL}{path}">' if label else '<meta name="robots" content="noindex">',COUNTER=counter.HTML,PRIVACY=counter.FOOTER,CSS=CSS,NAV=nav,PAGE=body,
         SCRIPTS=f'<script>const DATA={script(dict(base,**extra))}</script>\n<script src="{SITE}"></script>{more}'))
+write('robots.txt',f'User-agent: *\nDisallow:\nSitemap: {SITE_URL}sitemap.xml\n')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE_URL}{p[0]}</loc></url>' for p in PAGES)+'</urlset>\n')
 b=Image.open(io.BytesIO(base64.b64decode(ic['buildersBoots']))).convert('RGBA');f=Image.new('RGBA',(32,32));f.paste(b,((32-b.width)//2,(32-b.height)//2));f.resize((96,96),0).save('../site/favicon.png')
 shutil.copy('social.png','../site/social.png');shutil.copytree('photos','../site/photos',dirs_exist_ok=True)
 print('Built',len(PAGES),'pages')
