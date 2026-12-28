@@ -1,8 +1,8 @@
 """The red and yellow UNDER CONSTRUCTION tape above the header.
-This file is identical in 10boot-website, bootcamp-website and guides-website. Change all three together."""
+This file is the same in 10boot-website, bootcamp-website and guides-website, except for the setting below."""
 
-# Set to False, in all three repositories, to take the tape down.
-UNDER_CONSTRUCTION = True
+# This site only: True puts the tape up, False takes it down.
+UNDER_CONSTRUCTION = False
 
 # The moving words are drawn by the CSS, so search engines and screen readers meet them once and not twelve times.
 HTML = ('<div class="tape" role="note" data-nosnippet><span class="said">Under construction</span>'

@@ -24,7 +24,7 @@ The arrow beside the logo opens a menu of all three sites. It's `src/switcher.py
 
 ## Construction tape
 
-The UNDER CONSTRUCTION tape above the header is `src/construction.py`, also identical in all three. To take it down, set `UNDER_CONSTRUCTION` to `False` in each.
+The UNDER CONSTRUCTION tape above the header is `src/construction.py`, the same in all three except for `UNDER_CONSTRUCTION`, which turns it on or off for that site. It's only up on the guides site.
 
 ## Visit counts and privacy
 
