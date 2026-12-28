@@ -1,9 +1,9 @@
 {
- "fetched": "2026-12-27T15:41:30+00:00",
+ "fetched": "2026-12-28T07:59:22+00:00",
  "members": 489,
- "exp": 68254330105,
- "ehp": 182031.11657,
- "ehb": 61728.54589,
+ "exp": 68290791675,
+ "ehp": 182106.96333,
+ "ehb": 61783.42071,
  "roles": [
   {
    "role": "owner",
@@ -134,54 +134,54 @@
   "kind": "skill",
   "start": "2026-12-25T23:00:00.000Z",
   "end": "2027-01-01T23:00:00.000Z",
-  "total": 6608931,
+  "total": 10022739,
   "top": [
    {
     "name": "sirtvjk",
-    "gained": 1129905
+    "gained": 1619783
    },
    {
     "name": "RazeIsDumb",
-    "gained": 540406
+    "gained": 708916
    },
    {
     "name": "GaolerMillie",
-    "gained": 508460
+    "gained": 700949
+   },
+   {
+    "name": "vicenteg3",
+    "gained": 608350
+   },
+   {
+    "name": "Dota4life",
+    "gained": 554266
    },
    {
     "name": "Quirke",
     "gained": 480673
    },
    {
-    "name": "vicenteg3",
-    "gained": 464122
-   },
-   {
     "name": "m1schievous",
-    "gained": 445480
+    "gained": 479969
    },
    {
-    "name": "Dota4life",
-    "gained": 377957
+    "name": "proclutch210",
+    "gained": 340890
    },
    {
-    "name": "chesty96",
-    "gained": 237325
+    "name": "Thomma",
+    "gained": 309008
    },
    {
-    "name": "Rexlee2113",
-    "gained": 221966
-   },
-   {
-    "name": "Strong Kid",
-    "gained": 206632
+    "name": "Z X S",
+    "gained": 273074
    }
   ],
-  "at": "2026-12-27T15:41:30+00:00"
+  "at": "2026-12-28T07:59:22+00:00"
  },
  "raids": {
   "month": "2026-12",
-  "done": 1816
+  "done": 1850
  },
  "ehbRecords": [
   {
@@ -313,7 +313,7 @@
   },
   {
    "name": "Sir Inerror",
-   "gained": 81.604
+   "gained": 82.40877
   },
   {
    "name": "Omni Kaiser",
@@ -331,18 +331,23 @@
   },
   {
    "name": "Sir Inerror",
-   "gained": 29876375
+   "gained": 30164014
+  },
+  {
+   "name": "RazeIsDumb",
+   "gained": 28434500
   },
   {
    "name": "Omni Kaiser",
    "gained": 28339378
-  },
-  {
-   "name": "RazeIsDumb",
-   "gained": 27840061
   }
  ],
  "achievements": [
+  {
+   "name": "macirons",
+   "title": "500 Thermonuclear Smoke Devil kills",
+   "date": "2026-12-27T18:16:30.286Z"
+  },
   {
    "name": "chesty96",
    "title": "500 Shellbane Gryphon kills",
@@ -387,12 +392,7 @@
    "name": "zSlayorz",
    "title": "100 Chambers Of Xeric kills",
    "date": "2026-12-26T09:44:26.427Z"
-  },
-  {
-   "name": "chesty96",
-   "title": "100 The Fractured Archive kills",
-   "date": "2026-12-26T01:42:39.032Z"
   }
  ],
- "discordMembers": 3408
+ "discordMembers": 3417
 }
