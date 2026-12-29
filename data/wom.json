@@ -1,9 +1,9 @@
 {
- "fetched": "2026-12-28T07:59:22+00:00",
+ "fetched": "2026-12-29T09:58:58+00:00",
  "members": 489,
- "exp": 68290791675,
- "ehp": 182106.96333,
- "ehb": 61783.42071,
+ "exp": 68362778236,
+ "ehp": 182272.39096,
+ "ehb": 61876.90758,
  "roles": [
   {
    "role": "owner",
@@ -134,54 +134,54 @@
   "kind": "skill",
   "start": "2026-12-25T23:00:00.000Z",
   "end": "2027-01-01T23:00:00.000Z",
-  "total": 10022739,
+  "total": 16896842,
   "top": [
    {
     "name": "sirtvjk",
-    "gained": 1619783
-   },
-   {
-    "name": "RazeIsDumb",
-    "gained": 708916
+    "gained": 2290905
    },
    {
     "name": "GaolerMillie",
-    "gained": 700949
+    "gained": 1007154
+   },
+   {
+    "name": "RazeIsDumb",
+    "gained": 1001085
+   },
+   {
+    "name": "Quirke",
+    "gained": 921316
+   },
+   {
+    "name": "m1schievous",
+    "gained": 824327
+   },
+   {
+    "name": "fluffyz im",
+    "gained": 680990
+   },
+   {
+    "name": "proclutch210",
+    "gained": 679357
+   },
+   {
+    "name": "Dota4life",
+    "gained": 662974
    },
    {
     "name": "vicenteg3",
     "gained": 608350
    },
    {
-    "name": "Dota4life",
-    "gained": 554266
-   },
-   {
-    "name": "Quirke",
-    "gained": 480673
-   },
-   {
-    "name": "m1schievous",
-    "gained": 479969
-   },
-   {
-    "name": "proclutch210",
-    "gained": 340890
-   },
-   {
     "name": "Thomma",
-    "gained": 309008
-   },
-   {
-    "name": "Z X S",
-    "gained": 273074
+    "gained": 484534
    }
   ],
-  "at": "2026-12-28T07:59:22+00:00"
+  "at": "2026-12-29T09:58:58+00:00"
  },
  "raids": {
   "month": "2026-12",
-  "done": 1850
+  "done": 1901
  },
  "ehbRecords": [
   {
@@ -308,90 +308,90 @@
  ],
  "ehbGains": [
   {
-   "name": "dironedcrab",
-   "gained": 91.1103
+   "name": "Sir Inerror",
+   "gained": 79.21473
   },
   {
-   "name": "Sir Inerror",
-   "gained": 82.40877
+   "name": "dironedcrab",
+   "gained": 66.11626
+  },
+  {
+   "name": "RazeIsDumb",
+   "gained": 64.67312
   },
   {
    "name": "Omni Kaiser",
-   "gained": 75.28571
-  },
-  {
-   "name": "Quirke",
-   "gained": 65.12568
+   "gained": 55.57142
   }
  ],
  "xpGains": [
   {
    "name": "Quirke",
-   "gained": 42964404
+   "gained": 35905779
   },
   {
    "name": "Sir Inerror",
-   "gained": 30164014
+   "gained": 29557328
   },
   {
    "name": "RazeIsDumb",
-   "gained": 28434500
+   "gained": 29423615
   },
   {
-   "name": "Omni Kaiser",
-   "gained": 28339378
+   "name": "sirtvjk",
+   "gained": 29157358
   }
  ],
  "achievements": [
   {
+   "name": "Cloggernaut",
+   "title": "500 Grotesque Guardians kills",
+   "date": "2026-12-29T07:46:36.411Z"
+  },
+  {
+   "name": "GaolerMillie",
+   "title": "99 Slayer",
+   "date": "2026-12-29T00:49:38.632Z"
+  },
+  {
+   "name": "GaolerMillie",
+   "title": "500 Araxxor kills",
+   "date": "2026-12-28T21:59:28.433Z"
+  },
+  {
+   "name": "SullyDude",
+   "title": "99 Defence",
+   "date": "2026-12-28T19:16:03.981Z"
+  },
+  {
+   "name": "sweetboyazra",
+   "title": "99 Slayer",
+   "date": "2026-12-28T17:38:29.783Z"
+  },
+  {
+   "name": "sweetboyazra",
+   "title": "100 Chambers Of Xeric kills",
+   "date": "2026-12-28T17:38:29.783Z"
+  },
+  {
+   "name": "tIv0",
+   "title": "Base 60 Stats",
+   "date": "2026-12-28T15:25:58.325Z"
+  },
+  {
+   "name": "Quirke",
+   "title": "99 Smithing",
+   "date": "2026-12-28T08:28:49.298Z"
+  },
+  {
+   "name": "Quirke",
+   "title": "Maxed Overall",
+   "date": "2026-12-28T08:28:49.298Z"
+  },
+  {
    "name": "macirons",
    "title": "500 Thermonuclear Smoke Devil kills",
    "date": "2026-12-27T18:16:30.286Z"
-  },
-  {
-   "name": "chesty96",
-   "title": "500 Shellbane Gryphon kills",
-   "date": "2026-12-27T14:06:53.921Z"
-  },
-  {
-   "name": "fluffyz im",
-   "title": "200 The Corrupted Gauntlet kills",
-   "date": "2026-12-27T09:08:16.681Z"
-  },
-  {
-   "name": "Magicsnowmen",
-   "title": "500 Collections Logged",
-   "date": "2026-12-27T03:51:02.216Z"
-  },
-  {
-   "name": "macirons",
-   "title": "99 Defence",
-   "date": "2026-12-27T02:48:49.905Z"
-  },
-  {
-   "name": "whocarryboat",
-   "title": "50 Sol Heredit kills",
-   "date": "2026-12-27T01:50:51.243Z"
-  },
-  {
-   "name": "eepysloth",
-   "title": "1k Yama kills",
-   "date": "2026-12-26T22:06:59.381Z"
-  },
-  {
-   "name": "RazeIsDumb",
-   "title": "50m Strength",
-   "date": "2026-12-26T20:16:26.789Z"
-  },
-  {
-   "name": "Strong Kid",
-   "title": "500 Araxxor kills",
-   "date": "2026-12-26T10:32:30.455Z"
-  },
-  {
-   "name": "zSlayorz",
-   "title": "100 Chambers Of Xeric kills",
-   "date": "2026-12-26T09:44:26.427Z"
   }
  ],
  "discordMembers": 3417
