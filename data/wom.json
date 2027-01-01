@@ -1,9 +1,9 @@
 {
- "fetched": "2026-12-31T07:22:45+00:00",
+ "fetched": "2027-01-01T10:15:37+00:00",
  "members": 488,
- "exp": 68284928701,
- "ehp": 182209.95239,
- "ehb": 61655.80325,
+ "exp": 68333997891,
+ "ehp": 182324.26126,
+ "ehb": 61711.55744,
  "roles": [
   {
    "role": "owner",
@@ -138,7 +138,7 @@
   "kind": "skill",
   "start": "2026-12-25T23:00:00.000Z",
   "end": "2027-01-01T23:00:00.000Z",
-  "total": 28557118,
+  "total": 32822756,
   "top": [
    {
     "name": "sirtvjk",
@@ -146,46 +146,46 @@
    },
    {
     "name": "Quirke",
-    "gained": 1728298
+    "gained": 1919925
+   },
+   {
+    "name": "RazeIsDumb",
+    "gained": 1720161
+   },
+   {
+    "name": "m1schievous",
+    "gained": 1583878
+   },
+   {
+    "name": "proclutch210",
+    "gained": 1435039
    },
    {
     "name": "GaolerMillie",
     "gained": 1420404
    },
    {
-    "name": "m1schievous",
-    "gained": 1391034
-   },
-   {
-    "name": "RazeIsDumb",
-    "gained": 1317250
-   },
-   {
     "name": "Dota4life",
-    "gained": 1294735
-   },
-   {
-    "name": "proclutch210",
-    "gained": 1184643
+    "gained": 1369016
    },
    {
     "name": "fluffyz im",
-    "gained": 1050721
+    "gained": 1076668
    },
    {
     "name": "Thomma",
-    "gained": 917305
+    "gained": 1029479
    },
    {
     "name": "Z X S",
-    "gained": 814783
+    "gained": 973260
    }
   ],
-  "at": "2026-12-31T07:22:45+00:00"
+  "at": "2027-01-01T10:15:37+00:00"
  },
  "raids": {
-  "month": "2026-12",
-  "done": 2097
+  "month": "2027-01",
+  "done": 9
  },
  "ehbRecords": [
   {
@@ -313,40 +313,65 @@
  "ehbGains": [
   {
    "name": "Sir Inerror",
-   "gained": 74.91206
+   "gained": 71.68411
+  },
+  {
+   "name": "RazeIsDumb",
+   "gained": 68.15323
   },
   {
    "name": "dironedcrab",
    "gained": 66.11626
   },
   {
-   "name": "RazeIsDumb",
-   "gained": 64.65164
-  },
-  {
-   "name": "IronWantToDi",
-   "gained": 56.04282
+   "name": "Quirke",
+   "gained": 56.96813
   }
  ],
  "xpGains": [
   {
    "name": "Quirke",
-   "gained": 40237268
+   "gained": 41443352
   },
   {
    "name": "whocarryboat",
-   "gained": 34762941
-  },
-  {
-   "name": "sirtvjk",
-   "gained": 32437586
+   "gained": 34232416
   },
   {
    "name": "RazeIsDumb",
-   "gained": 31141496
+   "gained": 33368056
+  },
+  {
+   "name": "sirtvjk",
+   "gained": 32928406
   }
  ],
  "achievements": [
+  {
+   "name": "Thomma",
+   "title": "200m Overall Exp.",
+   "date": "2027-01-01T05:25:12.983Z"
+  },
+  {
+   "name": "Nilkas",
+   "title": "200m Overall Exp.",
+   "date": "2027-01-01T04:03:09.283Z"
+  },
+  {
+   "name": "RazeIsDumb",
+   "title": "1k Kraken kills",
+   "date": "2026-12-31T22:06:38.647Z"
+  },
+  {
+   "name": "fluffyz im",
+   "title": "100m Overall Exp.",
+   "date": "2026-12-31T14:58:45.853Z"
+  },
+  {
+   "name": "aeropresso",
+   "title": "99 Construction",
+   "date": "2026-12-31T14:34:55.026Z"
+  },
   {
    "name": "creams owls",
    "title": "100m Overall Exp.",
@@ -371,32 +396,7 @@
    "name": "ahole reborn",
    "title": "Base 80 Stats",
    "date": "2026-12-30T15:31:21.618Z"
-  },
-  {
-   "name": "namgew",
-   "title": "1k Araxxor kills",
-   "date": "2026-12-30T12:51:47.045Z"
-  },
-  {
-   "name": "Alpha Halo",
-   "title": "1k Alchemical Hydra kills",
-   "date": "2026-12-30T11:01:57.339Z"
-  },
-  {
-   "name": "mkzblaster",
-   "title": "200 The Corrupted Gauntlet kills",
-   "date": "2026-12-30T04:45:49.580Z"
-  },
-  {
-   "name": "GaolerMillie",
-   "title": "700 Collections Logged",
-   "date": "2026-12-30T01:33:23.999Z"
-  },
-  {
-   "name": "fluffyz im",
-   "title": "99 Strength",
-   "date": "2026-12-30T00:42:28.898Z"
   }
  ],
- "discordMembers": 3425
+ "discordMembers": 3429
 }
