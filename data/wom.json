@@ -1,9 +1,9 @@
 {
- "fetched": "2027-01-01T10:15:37+00:00",
+ "fetched": "2027-01-02T05:57:24+00:00",
  "members": 488,
- "exp": 68333997891,
- "ehp": 182324.26126,
- "ehb": 61711.55744,
+ "exp": 68583762902,
+ "ehp": 182954.16481,
+ "ehb": 62071.49132,
  "roles": [
   {
    "role": "owner",
@@ -84,14 +84,6 @@
  ],
  "events": [
   {
-   "id": 171312,
-   "title": "Skill of the Week - Slayer!",
-   "metric": "slayer",
-   "kind": "skill",
-   "start": "2026-12-25T23:00:00.000Z",
-   "end": "2027-01-01T23:00:00.000Z"
-  },
-  {
    "id": 171314,
    "title": "Boss of the Week - Corrupted Gauntlet!",
    "metric": "the_corrupted_gauntlet",
@@ -131,61 +123,10 @@
    }
   ]
  },
- "race": {
-  "id": 171312,
-  "title": "Skill of the Week - Slayer!",
-  "metric": "slayer",
-  "kind": "skill",
-  "start": "2026-12-25T23:00:00.000Z",
-  "end": "2027-01-01T23:00:00.000Z",
-  "total": 32822756,
-  "top": [
-   {
-    "name": "sirtvjk",
-    "gained": 3346365
-   },
-   {
-    "name": "Quirke",
-    "gained": 1919925
-   },
-   {
-    "name": "RazeIsDumb",
-    "gained": 1720161
-   },
-   {
-    "name": "m1schievous",
-    "gained": 1583878
-   },
-   {
-    "name": "proclutch210",
-    "gained": 1435039
-   },
-   {
-    "name": "GaolerMillie",
-    "gained": 1420404
-   },
-   {
-    "name": "Dota4life",
-    "gained": 1369016
-   },
-   {
-    "name": "fluffyz im",
-    "gained": 1076668
-   },
-   {
-    "name": "Thomma",
-    "gained": 1029479
-   },
-   {
-    "name": "Z X S",
-    "gained": 973260
-   }
-  ],
-  "at": "2027-01-01T10:15:37+00:00"
- },
+ "race": null,
  "raids": {
   "month": "2027-01",
-  "done": 9
+  "done": 51
  },
  "ehbRecords": [
   {
@@ -312,91 +253,91 @@
  ],
  "ehbGains": [
   {
+   "name": "dironedcrab",
+   "gained": 85.18403
+  },
+  {
    "name": "Sir Inerror",
-   "gained": 71.68411
+   "gained": 68.82696
   },
   {
    "name": "RazeIsDumb",
-   "gained": 68.15323
+   "gained": 68.23649
   },
   {
-   "name": "dironedcrab",
-   "gained": 66.11626
-  },
-  {
-   "name": "Quirke",
-   "gained": 56.96813
+   "name": "Omni Kaiser",
+   "gained": 66.14284
   }
  ],
  "xpGains": [
   {
    "name": "Quirke",
-   "gained": 41443352
+   "gained": 42519504
   },
   {
    "name": "whocarryboat",
-   "gained": 34232416
+   "gained": 34332075
   },
   {
    "name": "RazeIsDumb",
-   "gained": 33368056
+   "gained": 33553419
   },
   {
    "name": "sirtvjk",
-   "gained": 32928406
+   "gained": 33397131
   }
  ],
  "achievements": [
   {
-   "name": "Thomma",
-   "title": "200m Overall Exp.",
-   "date": "2027-01-01T05:25:12.983Z"
+   "name": "Bakedares",
+   "title": "Base 70 Stats",
+   "date": "2027-01-01T21:02:09.742Z"
+  },
+  {
+   "name": "Morebob",
+   "title": "500 Araxxor kills",
+   "date": "2027-01-01T21:02:00.009Z"
+  },
+  {
+   "name": "proclutch210",
+   "title": "99 Ranged",
+   "date": "2027-01-01T20:50:28.117Z"
   },
   {
    "name": "Nilkas",
-   "title": "200m Overall Exp.",
-   "date": "2027-01-01T04:03:09.283Z"
+   "title": "99 Magic",
+   "date": "2027-01-01T20:05:28.231Z"
   },
   {
-   "name": "RazeIsDumb",
-   "title": "1k Kraken kills",
-   "date": "2026-12-31T22:06:38.647Z"
-  },
-  {
-   "name": "fluffyz im",
-   "title": "100m Overall Exp.",
-   "date": "2026-12-31T14:58:45.853Z"
-  },
-  {
-   "name": "aeropresso",
-   "title": "99 Construction",
-   "date": "2026-12-31T14:34:55.026Z"
-  },
-  {
-   "name": "creams owls",
-   "title": "100m Overall Exp.",
-   "date": "2026-12-31T06:50:47.183Z"
-  },
-  {
-   "name": "angel pilled",
-   "title": "99 Strength",
-   "date": "2026-12-31T06:21:27.680Z"
-  },
-  {
-   "name": "sirtvjk",
-   "title": "99 Slayer",
-   "date": "2026-12-30T22:30:03.087Z"
-  },
-  {
-   "name": "m1schievous",
-   "title": "500 Grotesque Guardians kills",
-   "date": "2026-12-30T19:53:49.523Z"
-  },
-  {
-   "name": "ahole reborn",
+   "name": "Satomayor",
    "title": "Base 80 Stats",
-   "date": "2026-12-30T15:31:21.618Z"
+   "date": "2027-01-01T11:14:52.853Z"
+  },
+  {
+   "name": "DrunkNSailr",
+   "title": "500 Phosani's Nightmare kills",
+   "date": "2027-01-01T11:13:51.860Z"
+  },
+  {
+   "name": "Ricerulz",
+   "title": "99 Cooking",
+   "date": "2027-01-01T11:13:27.345Z"
+  },
+  {
+   "name": "Ricerulz",
+   "title": "99 Farming",
+   "date": "2027-01-01T11:13:27.345Z"
+  },
+  {
+   "name": "Blackflame00",
+   "title": "200m Overall Exp.",
+   "date": "2027-01-01T11:12:57.161Z"
+  },
+  {
+   "name": "eh5k",
+   "title": "99 Strength",
+   "date": "2027-01-01T11:11:44.270Z"
   }
  ],
- "discordMembers": 3429
+ "discordMembers": 3436
 }
